@@ -326,7 +326,7 @@ export default function CheckoutPage() {
       </div>
       <div className="ck-badges">
         <div className="ck-badge-item">💵 Paiement à la livraison</div>
-        <Link className="ck-badge-item" href="/retours">🔄 Retour 15 jours</Link>
+        <Link className="ck-badge-item" href="/retours">🔄 Retour 7 jours</Link>
       </div>
     </div>
   );

@@ -23,7 +23,7 @@ export default function ContactPage() {
     },
     {
       q: 'Comment retourner un produit ?',
-      a: 'Contactez notre service client dans les 15 jours suivant la réception. Nous vous enverrons une étiquette de retour. Le remboursement est effectué sous 5-7 jours ouvrés après réception et inspection du produit.',
+      a: 'Produit défectueux, abîmé ou erroné : contactez-nous sous 48 h après la livraison, avec des photos ou une vidéo. Changement d\'avis : sous 7 jours, produit neuf et non ouvert. Nous répondons sous 3 à 5 jours ouvrables et le remboursement est effectué par virement après vérification du produit retourné.',
     },
   ];
 

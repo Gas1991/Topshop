@@ -1,8 +1,15 @@
 export default function RetoursPage() {
   const conditions = [
-    { motif: 'Défaut de fabrication', delai: '15 jours', remb: '100% + frais retour offerts' },
-    { motif: 'Erreur de commande', delai: '15 jours', remb: '100%' },
-    { motif: 'Changement d\'avis', delai: '15 jours', remb: '90% (frais retour déduits)' },
+    { motif: 'Produit défectueux, abîmé ou différent de la description', delai: 'À signaler sous 48 h', remb: 'Remboursement ou échange, frais de retour à notre charge' },
+    { motif: 'Mauvais produit ou produit manquant', delai: 'À signaler sous 48 h', remb: 'Remboursement ou échange' },
+    { motif: 'Changement d\'avis', delai: '7 jours, produit neuf et non ouvert', remb: 'Remboursement selon le produit, frais de retour (et éventuels frais de remise en stock) à votre charge' },
+  ];
+
+  const notes = [
+    { t: 'Preuves obligatoires', d: 'Pour tout produit non conforme, envoyez des photos ou une vidéo du produit et du colis. Sans preuve, nous ne pouvons pas accepter la demande. Conseil : filmez l\'ouverture du colis.' },
+    { t: 'Colis refusé ou client injoignable', d: 'Si le colis est refusé ou non récupéré, des frais de livraison peuvent être retenus.' },
+    { t: 'Garantie', d: 'La garantie est assurée par le fournisseur ou le fabricant. Contactez-nous : nous vous indiquons la marche à suivre.' },
+    { t: 'Remboursement', d: 'Le remboursement est effectué par virement, sous 3 à 5 jours ouvrables après l\'accord, une fois le produit retourné vérifié.' },
   ];
 
   const excluded = [
@@ -14,10 +21,10 @@ export default function RetoursPage() {
   ];
 
   const steps = [
-    { icon: '📞', title: 'Contactez-nous', desc: 'Envoyez un email à contact@toprix.tn ou écrivez-nous sur Messenger' },
-    { icon: '📦', title: 'Retournez le produit', desc: 'Emballez soigneusement le produit avec tous ses accessoires et sa facture' },
-    { icon: '🔍', title: 'Inspection', desc: 'Notre équipe vérifie le produit dans les 48h après réception' },
-    { icon: '💰', title: 'Remboursement', desc: 'Remboursement sous 5-7 jours ouvrés sur votre moyen de paiement' },
+    { icon: '📞', title: 'Contactez-nous', desc: 'Écrivez à contact@toprix.tn ou sur Messenger, avec des photos ou une vidéo du produit et du colis' },
+    { icon: '🔍', title: 'Étude de la demande', desc: 'Nous vous répondons sous 3 à 5 jours ouvrables' },
+    { icon: '📦', title: 'Retournez le produit', desc: 'Si nous le demandons : bien emballé, avec ses accessoires et sa facture. Nous vous indiquons l\'adresse.' },
+    { icon: '💰', title: 'Remboursement', desc: 'Après vérification du produit retourné, par virement sous 3 à 5 jours ouvrables' },
   ];
 
   return (
@@ -57,6 +64,10 @@ export default function RetoursPage() {
         .rt-table .motif { font-weight: 700; color: #111; }
         .rt-table .remb { color: #16a34a; font-weight: 600; }
 
+        .rt-notes { margin: 0; padding-left: 20px; }
+        .rt-notes li { font-size: 14px; color: #555; line-height: 1.7; margin-bottom: 8px; }
+        .rt-notes strong { color: #111; }
+
         /* Excluded */
         .rt-excluded { background: #fff5f5; border: 1px solid #fee2e2; border-radius: 14px; padding: 24px; margin-bottom: 24px; }
         .rt-excluded-title { font-size: 15px; font-weight: 800; color: #dc2626; margin-bottom: 14px; }
@@ -86,7 +97,7 @@ export default function RetoursPage() {
 
         <div className="rt-hero">
           <h1>Retours & Remboursements</h1>
-          <p>✓ Retours acceptés sous 15 jours</p>
+          <p>Produit non conforme : signalez-le sous 48 h · Retour sous 7 jours</p>
         </div>
 
         {/* Steps */}
@@ -127,6 +138,14 @@ export default function RetoursPage() {
               ))}
             </tbody>
           </table>
+        </div>
+
+        {/* Notes */}
+        <div className="rt-table-card">
+          <div className="rt-table-title">À savoir</div>
+          <ul className="rt-notes">
+            {notes.map((n, i) => <li key={i}><strong>{n.t} :</strong> {n.d}</li>)}
+          </ul>
         </div>
 
         {/* Excluded */}
