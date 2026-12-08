@@ -1,0 +1,851 @@
+{
+ "_explication": "Textes affiches a la place de ceux de WooCommerce (WooCommerce n'est pas modifie). nom/description : traduction en francais (action 13) ou retrait des grandes marques (action 12, sansMarque). slug : nouvelle adresse ; l'ancienne renvoie vers elle (308).",
+ "produits": {
+  "40120": {
+   "nom": "Lampe de table design 4-23-3 avec abat-jour",
+   "description": "Petite lampe de table avec abat-jour, pour un éclairage chaleureux au salon, dans la chambre ou sur un bureau.\n- Couleurs : blanc, bleu ou noir\n- Hauteur : 38 cm, largeur : 25 cm\n- Style élégant qui s'accorde à la plupart des décorations",
+   "sansMarque": true,
+   "slug": "lampe-de-table-design-4-23-3-avec-abat-jour",
+   "wcSlug": "lampe-de-table-versace-4-23-3"
+  },
+  "39281": {
+   "nom": "Montre femme dorée, cadran blanc ou bleu",
+   "description": "Montre femme au boîtier métallique doré, finitions soignées.\n- Cadran blanc nacré ou bleu roi, au choix\n- Convient au quotidien comme aux occasions\n- Livrée dans sa boîte, idéale en cadeau",
+   "sansMarque": true,
+   "slug": "montre-femme-doree-cadran-blanc-ou-bleu",
+   "wcSlug": "omega-femme"
+  },
+  "39255": {
+   "nom": "Montre femme carrée à chiffres romains, bracelet métal",
+   "description": "Montre femme au boîtier carré et au cadran à chiffres romains, avec un bracelet métallique brillant.\n- Plusieurs coloris disponibles\n- Bracelet confortable et bien ajusté pour tous les jours\n- Belle idée cadeau",
+   "sansMarque": true,
+   "slug": "montre-femme-carree-a-chiffres-romains-bracelet-metal",
+   "wcSlug": "montre-femme-cartier-diamond"
+  },
+  "39247": {
+   "nom": "Montre femme mini cadran serti, bracelet chaîne",
+   "description": "Montre femme à petit cadran serti de strass et bracelet façon chaîne.\n- Style bijou, discret et brillant\n- Se porte seule ou avec un bracelet assorti",
+   "sansMarque": true,
+   "slug": "montre-femme-mini-cadran-serti-bracelet-chaine",
+   "wcSlug": "montre-femme-mk"
+  },
+  "39211": {
+   "nom": "Lunettes de soleil oversize à médaillon doré – 5 coloris",
+   "description": "Lunettes de soleil à monture épaisse et médaillon doré sur les branches, pour un look affirmé.\n- 5 coloris : noir et or, noir intégral, blanc, et deux autres teintes\n- Verres teintés avec protection UV\n- Livrées avec étui",
+   "sansMarque": true,
+   "slug": "lunettes-de-soleil-oversize-a-medaillon-dore-5-coloris",
+   "wcSlug": "lunettes-versace-medusa-biggie-%d8%a7%d9%84%d9%85%d8%ac%d9%85%d9%88%d8%b9%d8%a9-%d8%a7%d9%84%d9%83%d8%a7%d9%85%d9%84%d8%a9-5-%d8%a3%d9%84%d9%88%d8%a7%d9%86-%d9%85%d8%aa%d9%88%d9%81%d8%b1%d8%a9"
+  },
+  "39210": {
+   "nom": "Lunettes de soleil géométriques à branches larges – 3 coloris",
+   "description": "Lunettes de soleil à monture géométrique et branches larges, au style « high fashion ».\n- 3 coloris, dont noir classique à verres foncés\n- Se portent avec une tenue classique ou sport chic\n- Protection UV",
+   "sansMarque": true,
+   "slug": "lunettes-de-soleil-geometriques-a-branches-larges-3-coloris",
+   "wcSlug": "lunettes-prada-symbole-%d8%a7%d9%84%d8%a3%d9%86%d8%a7%d9%82%d8%a9-%d8%a7%d9%84%d8%a5%d9%8a%d8%b7%d8%a7%d9%84%d9%8a%d8%a9-%d8%a8%d9%84%d9%85%d8%b3%d8%a9-%d8%b9%d8%b5%d8%b1%d9%8a%d8%a9"
+  },
+  "39207": {
+   "nom": "Lunettes de soleil carrées femme à détails dorés",
+   "description": "Lunettes de soleil à monture carrée, avec détails dorés sur les côtés.\n- Forme qui convient à la plupart des visages\n- Légères et confortables\n- Protection UV",
+   "sansMarque": true,
+   "slug": "lunettes-de-soleil-carrees-femme-a-details-dores",
+   "wcSlug": "%d9%86%d8%b8%d8%a7%d8%b1%d8%a7%d8%aa-cartier-collection-2026-%d8%a7%d9%84%d8%a3%d9%86%d8%a7%d9%82%d8%a9-%d9%88%d8%a7%d9%84%d9%81%d8%ae%d8%a7%d9%85%d8%a9-%d9%81%d9%8a-%d9%82%d8%b7%d8%b9%d8%a9-%d9%88"
+  },
+  "39126": {
+   "nom": "Sac à main marron à poignée rigide et bandoulière",
+   "description": "Sac compact marron, à porter à la main grâce à sa poignée rigide ou à l'épaule avec sa bandoulière.\n- Format pratique pour les sorties\n- Design structuré et élégant",
+   "sansMarque": true,
+   "slug": "sac-a-main-marron-a-poignee-rigide-et-bandouliere",
+   "wcSlug": "ce-sac-a-main-marron-est-un-modele-de-la-marque-dolce-gabbana"
+  },
+  "39108": {
+   "nom": "Ensemble enfant t-shirt beige et short à carreaux",
+   "description": "Ensemble deux pièces pour enfant : t-shirt beige avec logo brodé et short assorti à motif à carreaux.\n- Tenue d'été confortable\n- Facile à assortir",
+   "sansMarque": true,
+   "slug": "ensemble-enfant-t-shirt-beige-et-short-a-carreaux",
+   "wcSlug": "un-ensemble-pour-enfant-inspire-par-la-marque-de-luxe-burberry"
+  },
+  "39103": {
+   "nom": "Ensemble enfant t-shirt et short « The Big Boss »",
+   "description": "Ensemble deux pièces pour enfant : t-shirt et short assortis, avec l'inscription « The Big Boss » en grandes lettres.\n- Tenue d'été décontractée\n- Coupe confortable pour jouer",
+   "sansMarque": true,
+   "slug": "ensemble-enfant-t-shirt-et-short-the-big-boss",
+   "wcSlug": "limage-montre-un-ensemble-de-survetement-comprenant-un-t-shirt-et-un-short-de-la-marque-hugo-boss"
+  },
+  "39057": {
+   "nom": "Lunettes de soleil femme oversize noir et bordeaux",
+   "description": "Lunettes de soleil femme à large monture oversize, en noir ou bordeaux.\n- Forme enveloppante qui flatte la plupart des visages\n- Verres de bonne qualité avec protection UV\n- Idéales pour la conduite et les sorties",
+   "sansMarque": true,
+   "slug": "lunettes-de-soleil-femme-oversize-noir-et-bordeaux",
+   "wcSlug": "collection-ray-ban-femme-design-moderne-en-noir-bordeaux"
+  },
+  "38505": {
+   "nom": "Montre homme élégante à cadran rond",
+   "description": "Montre homme à cadran rond et finitions soignées, pour le bureau comme pour les sorties.",
+   "sansMarque": true,
+   "slug": "montre-homme-elegante-a-cadran-rond",
+   "wcSlug": "montre-armani-lux"
+  },
+  "38380": {
+   "nom": "Montre femme à cadran brillant, bracelet métal",
+   "description": "Montre femme au bracelet métallique et au cadran brillant, facile à porter au quotidien.",
+   "sansMarque": true,
+   "slug": "montre-femme-a-cadran-brillant-bracelet-metal",
+   "wcSlug": "montre-femme-guess"
+  },
+  "38379": {
+   "nom": "Montre femme carrée sertie, bracelet bicolore",
+   "description": "Montre femme au boîtier carré entouré de strass, avec un bracelet métallique bicolore argent et or.\n- Cadran clair\n- Pour tous les jours comme pour les occasions\n- Belle idée cadeau",
+   "sansMarque": true,
+   "slug": "montre-femme-carree-sertie-bracelet-bicolore",
+   "wcSlug": "montre-burberry-femme-2"
+  },
+  "38361": {
+   "nom": "Montre chic avec collier offert",
+   "description": "Montre homme bicolore à cadran classique, livrée avec un collier offert.\n- Ensemble prêt à offrir",
+   "sansMarque": true
+  },
+  "38360": {
+   "nom": "Montre femme bracelet gourmette sertie",
+   "description": "Montre femme au bracelet façon gourmette et au boîtier serti de petits cristaux.\n- Style bijou élégant",
+   "sansMarque": true
+  },
+  "38359": {
+   "nom": "Montre chronographe homme bicolore à trois compteurs",
+   "description": "Montre homme de style chronographe, avec trois petits cadrans et une lunette dorée.\n- Boîtier bicolore ou acier\n- Bracelet en caoutchouc noir pour un look sportif",
+   "sansMarque": true,
+   "slug": "montre-chronographe-homme-bicolore-a-trois-compteurs",
+   "wcSlug": "montre-rolex-pour-homme-2"
+  },
+  "38188": {
+   "nom": "Parure cœur rose 3 pièces : collier, boucles d'oreilles et bague",
+   "description": "Parure femme sur le thème du cœur, ornée de pierres roses et de strass.\n- Collier avec pendentif cœur, paire de boucles d'oreilles et bague assorties\n- Pour les sorties et les occasions\n- Belle idée cadeau",
+   "sansMarque": true,
+   "slug": "parure-c-ur-rose-3-pieces-collier-boucles-d-oreilles-et-bague",
+   "wcSlug": "parure-pandora-coeur-3-pieces-%f0%9f%92%97"
+  },
+  "36087": {
+   "nom": "Montre femme chic à bracelet métal",
+   "description": "Montre femme élégante à bracelet métallique, pour tous les jours comme pour les occasions.",
+   "sansMarque": true,
+   "slug": "montre-femme-chic-a-bracelet-metal",
+   "wcSlug": "montre-rolex-femme"
+  },
+  "36086": {
+   "nom": "Montre femme chic dorée",
+   "description": "Montre femme dorée au style raffiné, facile à porter avec toutes les tenues.",
+   "sansMarque": true,
+   "slug": "montre-femme-chic-doree",
+   "wcSlug": "montre-michael-kors-femme"
+  },
+  "33638": {
+   "nom": "Montre femme bracelet serpent, cadran rouge",
+   "description": "Montre femme au bracelet en forme de serpent qui s'enroule autour du poignet.\n- Cadran rouge intense\n- Boîtier doré serti de pierres brillantes\n- Une montre-bijou qui ne passe pas inaperçue",
+   "sansMarque": true
+  },
+  "31824": {
+   "nom": "Pull homme col rond, automne-hiver",
+   "sansMarque": true,
+   "slug": "pull-homme-col-rond-automne-hiver",
+   "wcSlug": "pull-homme-lacoste"
+  },
+  "30560": {
+   "nom": "Espadrilles confortables junior et senior, du 39 au 44",
+   "sansMarque": true,
+   "slug": "espadrilles-confortables-junior-et-senior-du-39-au-44",
+   "wcSlug": "espadrille-nike-junior-et-senior"
+  },
+  "28175": {
+   "nom": "Eau de parfum femme florale – coffret 2 x 50 ml",
+   "description": "Eau de parfum pour femme aux notes florales et lumineuses.\n- Coffret de deux flacons de 50 ml\n- Un parfum féminin pour tous les jours",
+   "sansMarque": true
+  },
+  "28076": {
+   "nom": "Baskets montantes homme cuir verni, liseré rouge",
+   "description": "Baskets montantes en cuir avec empiècements vernis.\n- Fermeture à lacets et sangle velcro à la cheville\n- Semelle blanche épaisse avec liseré rouge",
+   "sansMarque": true,
+   "slug": "baskets-montantes-homme-cuir-verni-lisere-rouge",
+   "wcSlug": "nike-air-force-1-mid-07"
+  },
+  "28064": {
+   "nom": "Baskets montantes homme blanches",
+   "description": "Baskets montantes blanches en cuir, au style intemporel.\n- Semelle en caoutchouc à bonne adhérence\n- Perforations sur l'avant pour aérer le pied",
+   "sansMarque": true,
+   "slug": "baskets-montantes-homme-blanches",
+   "wcSlug": "nike-air-force-1-high-07-blanche"
+  },
+  "28033": {
+   "nom": "Casquettes de football – lot de 2 modèles",
+   "description": "Casquettes de football à visière courbée, en tissu léger et respirant.\n- Logo brodé sur le devant\n- Réglables à l'arrière",
+   "sansMarque": true,
+   "slug": "casquettes-de-football-lot-de-2-modeles",
+   "wcSlug": "casquette-puma-2-modele-et-nike-psg"
+  },
+  "27488": {
+   "nom": "Montre homme design épuré",
+   "description": "Montre homme au design épuré et moderne, qui s'accorde avec toutes les tenues.\n- Cadran raffiné et finitions soignées\n- Bracelet confortable\n- Pour le travail, les sorties et les occasions",
+   "sansMarque": true,
+   "slug": "montre-homme-design-epure",
+   "wcSlug": "calvin-klein-watches"
+  },
+  "26645": {
+   "nom": "Sacoche bandoulière homme",
+   "description": "Sacoche pour homme, pratique pour garder sur soi l'essentiel : téléphone, clés, portefeuille et papiers.\n- Se porte en bandoulière ou à l'épaule\n- Plusieurs compartiments zippés pour bien ranger\n- Pour le travail comme pour les sorties\n- Libère les poches et les mains",
+   "sansMarque": true
+  },
+  "25139": {
+   "nom": "Trio de bracelets à vis en acier inoxydable – 3 couleurs",
+   "sansMarque": true,
+   "slug": "trio-de-bracelets-a-vis-en-acier-inoxydable-3-couleurs",
+   "wcSlug": "bracelet-cartier-en-acier-inoxydable"
+  },
+  "25137": {
+   "nom": "Bracelet clou et bague clou en acier inoxydable",
+   "description": "Ensemble bracelet et bague en forme de clou, en acier inoxydable.\n- Ne noircit pas\n- Se porte seul ou avec d'autres bracelets",
+   "sansMarque": true
+  },
+  "25104": {
+   "nom": "Lunettes de soleil homme noir mat avec étui",
+   "description": "Lunettes de soleil homme à monture noir mat, au style sobre et affirmé.\n- Verres avec protection UV\n- Livrées avec un étui élégant",
+   "sansMarque": true,
+   "slug": "lunettes-de-soleil-homme-noir-mat-avec-etui",
+   "wcSlug": "lunettes-chic-boss-avec-etui-elegant"
+  },
+  "25102": {
+   "nom": "Lunettes de soleil sport chic avec étui",
+   "description": "Lunettes de soleil au style sport chic, légères et confortables pour les sorties de tous les jours.\n- Verres avec protection UV\n- Livrées avec un étui élégant",
+   "sansMarque": true,
+   "slug": "lunettes-de-soleil-sport-chic-avec-etui",
+   "wcSlug": "lunettes-chic-lacoste-avec-etui-elegant"
+  },
+  "24938": {
+   "nom": "Montre homme octogonale étanche, style sport chic",
+   "description": "Montre homme au boîtier octogonal, au style sport chic.\n- Étanche : se porte au travail, au sport et même pour nager\n- Look affirmé, différent des montres classiques",
+   "sansMarque": true,
+   "slug": "montre-homme-octogonale-etanche-style-sport-chic",
+   "wcSlug": "montre-homme-copie-patek-philippe"
+  },
+  "24875": {
+   "nom": "Montre chronographe homme cuir, détails or rose",
+   "description": "Montre homme de style chronographe, avec détails or rose et bracelet en cuir.\n- Cadran bleu ou noir",
+   "sansMarque": true,
+   "slug": "montre-chronographe-homme-cuir-details-or-rose",
+   "wcSlug": "montre-boss-pour-homme"
+  },
+  "24873": {
+   "nom": "Montre chronographe homme cuir façon croco",
+   "description": "Montre homme de style chronographe, au boîtier en acier inoxydable doré rose.\n- Cadran marron ou bleu marine\n- Bracelet en cuir marron ou noir façon croco",
+   "sansMarque": true,
+   "slug": "montre-chronographe-homme-cuir-facon-croco",
+   "wcSlug": "montre-hugo-boss"
+  },
+  "24871": {
+   "nom": "Montre chronographe homme cadran blanc ou bleu",
+   "description": "Montre homme de style chronographe, avec détails dorés.\n- Cadran blanc ou bleu\n- Bracelet en cuir marron ou bleu",
+   "sansMarque": true,
+   "slug": "montre-chronographe-homme-cadran-blanc-ou-bleu",
+   "wcSlug": "montre-pour-homme-boss"
+  },
+  "24867": {
+   "nom": "Montre homme classique à cadran rond",
+   "description": "Montre homme classique à cadran rond, pour tous les jours.",
+   "sansMarque": true
+  },
+  "24865": {
+   "nom": "Montre unisexe silicone translucide rose",
+   "description": "Montre sport en silicone translucide, boîtier et bracelet assortis.\n- Détails rose pâle sur le cadran\n- Mouvement à quartz\n- Légère et confortable",
+   "sansMarque": true,
+   "slug": "montre-unisexe-silicone-translucide-rose",
+   "wcSlug": "montre-adidas-unisexe"
+  },
+  "24859": {
+   "nom": "Montre femme acier à chiffres romains, lunette noire et or",
+   "description": "Montre femme au style classique : cadran ivoire décoré, chiffres romains noirs et aiguilles dorées.\n- Lunette bicolore noire et or, ornée de petits clous dorés\n- Bracelet en acier inoxydable",
+   "sansMarque": true,
+   "slug": "montre-femme-acier-a-chiffres-romains-lunette-noire-et-or",
+   "wcSlug": "montre-femme-patek-stainless-de-luxe"
+  },
+  "24855": {
+   "nom": "Montre homme bicolore cadran noir avec date",
+   "description": "Montre homme au cadran noir, index dorés et affichage de la date.\n- Bracelet métallique bicolore argent et or\n- Mouvement à quartz\n- Livrée dans un écrin en cuir",
+   "sansMarque": true,
+   "slug": "montre-homme-bicolore-cadran-noir-avec-date",
+   "wcSlug": "montre-style-rolex-homme"
+  },
+  "24851": {
+   "nom": "Montre homme cuir marron, cadran au choix",
+   "description": "Montre homme à boîtier rond et lunette noire, avec bracelet en cuir.\n- Cadran blanc cassé, jaune ou bleu\n- Bracelet en cuir marron ou bleu marine",
+   "sansMarque": true,
+   "slug": "montre-homme-cuir-marron-cadran-au-choix",
+   "wcSlug": "montre-emporio-armani-homme"
+  },
+  "24843": {
+   "nom": "Montre homme cadran vert, bracelet cuir bleu",
+   "description": "Montre homme à boîtier rond et lunette noire, cadran vert gradué et bracelet en cuir bleu marine.",
+   "sansMarque": true
+  },
+  "24841": {
+   "nom": "Montre homme cadran bleu, bracelet cuir bleu marine",
+   "description": "Montre homme à boîtier rond et lunette noire, cadran bleu gradué et bracelet en cuir bleu marine.",
+   "sansMarque": true
+  },
+  "24837": {
+   "nom": "Lunettes de soleil polarisées de luxe",
+   "description": "Lunettes de soleil à verres polarisés, élégantes et confortables, en été comme en hiver.\n- Les verres polarisés réduisent les reflets gênants\n- Vision plus nette et plus reposante",
+   "sansMarque": true
+  },
+  "24835": {
+   "nom": "Montre femme bicolore avec date, cadran crème",
+   "description": "Montre femme bicolore argent et or, au cadran crème à motif quadrillé orné de strass.\n- Affichage de la date\n- Mouvement à quartz précis\n- Se porte avec une tenue habillée ou décontractée",
+   "sansMarque": true,
+   "slug": "montre-femme-bicolore-avec-date-cadran-creme",
+   "wcSlug": "montre-femme-style-rolex-avec-dateur"
+  },
+  "24711": {
+   "nom": "Montre femme sertie, bracelet métal",
+   "description": "Montre femme au bracelet métallique et à la lunette sertie de strass.\n- Légère et confortable\n- Pour le travail, les sorties et les occasions\n- Belle idée cadeau",
+   "sansMarque": true
+  },
+  "24689": {
+   "nom": "Lunettes de soleil demi-monture rétro avec étui",
+   "description": "Lunettes de soleil à demi-monture au style rétro, pour homme et femme.\n- Verres avec protection UV\n- Livrées avec un étui",
+   "sansMarque": true,
+   "slug": "lunettes-de-soleil-demi-monture-retro-avec-etui",
+   "wcSlug": "lunette-ray-ban-classic-avec-etui-elegant"
+  },
+  "24685": {
+   "nom": "Lunettes de soleil demi-monture noir mat avec étui",
+   "description": "Lunettes de soleil à demi-monture noir mat, avec détails dorés ou argentés.\n- Verres avec protection UV\n- Livrées avec un étui en cuir",
+   "sansMarque": true,
+   "slug": "lunettes-de-soleil-demi-monture-noir-mat-avec-etui",
+   "wcSlug": "lunette-ray-ban-clubmaster-avec-etui-elegant"
+  },
+  "24581": {
+   "nom": "Lunettes de soleil aviateur polarisées double pont avec étui",
+   "description": "Lunettes de soleil de style aviateur, avec double pont métallique.\n- Verres polarisés contre les reflets\n- Monture légère et solide\n- Livrées avec un étui",
+   "sansMarque": true,
+   "slug": "lunettes-de-soleil-aviateur-polarisees-double-pont-avec-etui",
+   "wcSlug": "lunette-ray-ban-aviator-avec-etui-elegant"
+  },
+  "24415": {
+   "nom": "Montre chronographe homme à trois compteurs, bracelet caoutchouc",
+   "description": "Montre homme de style chronographe, avec trois petits cadrans et une lunette dorée.\n- Boîtier bicolore ou acier\n- Bracelet en caoutchouc noir",
+   "sansMarque": true,
+   "slug": "montre-chronographe-homme-a-trois-compteurs-bracelet-caoutchouc",
+   "wcSlug": "montre-rolex-pour-homme"
+  },
+  "24243": {
+   "nom": "Montre femme dorée à cadran rond",
+   "description": "Montre femme dorée au cadran rond et à la lunette décorée.\n- Bracelet métallique confortable et bien ajusté\n- Pour tous les jours comme pour les occasions",
+   "sansMarque": true,
+   "slug": "montre-femme-doree-a-cadran-rond",
+   "wcSlug": "mk-montre-femme"
+  },
+  "24241": {
+   "nom": "Montre femme bicolore sertie de strass",
+   "description": "Montre femme au cadran doré, entouré d'une rangée de strass.\n- Bracelet métallique bicolore orné de détails brillants\n- Pour les occasions comme pour tous les jours",
+   "sansMarque": true,
+   "slug": "montre-femme-bicolore-sertie-de-strass",
+   "wcSlug": "mk-montre-femme-02"
+  },
+  "24208": {
+   "nom": "Montre femme bracelet maillons dorés, cadran cristaux",
+   "description": "Montre femme au bracelet à maillons dorés et au cadran orné de cristaux.",
+   "sansMarque": true,
+   "slug": "montre-femme-bracelet-maillons-dores-cadran-cristaux",
+   "wcSlug": "montre-femme-de-la-marque-michel-kors"
+  },
+  "24204": {
+   "nom": "Montre femme carrée cadran noir, bracelet serti, avec écrin",
+   "description": "Montre femme au boîtier carré, cadran foncé et bracelet serti, livrée dans son écrin.",
+   "sansMarque": true,
+   "slug": "montre-femme-carree-cadran-noir-bracelet-serti-avec-ecrin",
+   "wcSlug": "rolex-montre-femme"
+  },
+  "24202": {
+   "nom": "Montre homme acier massive",
+   "description": "Montre homme au look massif et métallique, bracelet en acier.",
+   "sansMarque": true,
+   "slug": "montre-homme-acier-massive",
+   "wcSlug": "montre-guess"
+  },
+  "24198": {
+   "nom": "Montre femme carrée sertie de strass, cadran noir",
+   "description": "Montre femme au boîtier carré orné de strass et au cadran noir.",
+   "sansMarque": true,
+   "slug": "montre-femme-carree-sertie-de-strass-cadran-noir",
+   "wcSlug": "montre-calvin-klein"
+  },
+  "24190": {
+   "nom": "Montre homme bicolore à médaillon en relief",
+   "description": "Montre homme au cadran orné d'un médaillon en relief, avec un bracelet en acier inoxydable bicolore.",
+   "sansMarque": true,
+   "slug": "montre-homme-bicolore-a-medaillon-en-relief",
+   "wcSlug": "montre-versace"
+  },
+  "24186": {
+   "nom": "Montre femme gourmette pavée de cristaux",
+   "description": "Montre femme au bracelet façon gourmette et au boîtier pavé de cristaux.",
+   "sansMarque": true
+  },
+  "24180": {
+   "nom": "Montre femme carrée or rose, bracelet caoutchouc",
+   "description": "Montre au boîtier carré or rose, avec vis apparentes sur la lunette.\n- Bracelet en caoutchouc vert, noir ou bleu",
+   "sansMarque": true,
+   "slug": "montre-femme-carree-or-rose-bracelet-caoutchouc",
+   "wcSlug": "montre-cartier"
+  },
+  "24168": {
+   "nom": "Montre femme dorée minimaliste, cadran noir",
+   "description": "Montre femme au bracelet en acier doré et au cadran noir minimaliste.",
+   "sansMarque": true,
+   "slug": "montre-femme-doree-minimaliste-cadran-noir",
+   "wcSlug": "calvin-klein-montre"
+  },
+  "24166": {
+   "nom": "Montre femme cadran rouge, lunette sertie",
+   "description": "Montre femme au cadran rouge décoré et à la lunette sertie de strass, avec un bracelet métallique.",
+   "sansMarque": true,
+   "slug": "montre-femme-cadran-rouge-lunette-sertie",
+   "wcSlug": "montre-femme-de-marque-omega"
+  },
+  "24014": {
+   "nom": "Lunettes de soleil homme tendance avec boîte",
+   "description": "Lunettes de soleil homme au design moderne.\n- Protection UV 100 % (UVA et UVB)\n- Matériaux de bonne qualité\n- Livrées dans une jolie boîte : idéales en cadeau",
+   "sansMarque": true,
+   "slug": "lunettes-de-soleil-homme-tendance-avec-boite",
+   "wcSlug": "style-et-distinction-la-collection-prada-hommes-est-la"
+  },
+  "24012": {
+   "nom": "Lunettes de soleil noir mat et argent",
+   "description": "Lunettes de soleil à monture noir mat avec touches argentées.\n- Verres avec protection UV\n- Légères : on les oublie sur le visage\n- Forme qui convient à la plupart des visages",
+   "sansMarque": true,
+   "slug": "lunettes-de-soleil-noir-mat-et-argent",
+   "wcSlug": "lunettes-de-soleil-cartier-edition-limitee-noir-argent"
+  },
+  "23981": {
+   "nom": "Lunettes de soleil carrées noir mat, verres au choix, avec étui",
+   "description": "Lunettes de soleil à monture noir mat au toucher doux.\n- Plusieurs teintes de verres au choix, dont vert foncé\n- Protection UV\n- Livrées avec un étui",
+   "sansMarque": true,
+   "slug": "lunettes-de-soleil-carrees-noir-mat-verres-au-choix-avec-etui",
+   "wcSlug": "lunettes-ray-ban-justin-style-moderne-etui-inclus"
+  },
+  "23734": {
+   "nom": "Lunettes de soleil masque à demi-monture",
+   "description": "Lunettes de soleil de style « masque » : grande monture rectangulaire à demi-contour et verre unique très couvrant.\n- Monture noir mat ou brillant, verres teintés gris\n- Protection UV 100 %, moins d'éblouissement\n- Bords des verres finement polis, pour un look audacieux",
+   "sansMarque": true
+  },
+  "23288": {
+   "nom": "Montre homme noire sport chic avec bracelet tête de lion offert",
+   "description": "Montre homme noire au design sportif et élégant, pour tous les jours.\n- Bracelet tête de lion offert",
+   "sansMarque": true,
+   "slug": "montre-homme-noire-sport-chic-avec-bracelet-tete-de-lion-offert",
+   "wcSlug": "le-prestige-absolu-style-rolex-en-noir"
+  },
+  "21491": {
+   "nom": "Montre homme ronde style sport chic",
+   "description": "Montre homme au boîtier rond et au style sport chic.",
+   "sansMarque": true,
+   "slug": "montre-homme-ronde-style-sport-chic",
+   "wcSlug": "montre-hublot-classic"
+  },
+  "21179": {
+   "nom": "Lunettes de soleil rondes mixtes",
+   "description": "Lunettes de soleil à monture ronde, simples et élégantes, pour homme et femme.\n- Coloris : noir intégral ou verres verts classiques\n- Protection UV\n- Livrées avec un étui en cuir",
+   "sansMarque": true,
+   "slug": "lunettes-de-soleil-rondes-mixtes",
+   "wcSlug": "ray-ban-round-high-quality-mixte"
+  },
+  "20453": {
+   "nom": "Lunettes de soleil homme noir mat, verres verts",
+   "description": "Lunettes de soleil homme à monture noir mat et verres vert foncé.\n- Monture en métal légère et solide\n- Vision claire et reposante\n- Protection UV",
+   "sansMarque": true,
+   "slug": "lunettes-de-soleil-homme-noir-mat-verres-verts",
+   "wcSlug": "lunettes-ray-ban-elegance-intemporelle"
+  },
+  "20305": {
+   "nom": "Lunettes de soleil demi-monture mixtes – collection 2026",
+   "description": "Lunettes de soleil à demi-monture, avec une épaisse barre supérieure et des détails métalliques.\n- Style « smart casual » pour homme et femme\n- Protection UV",
+   "sansMarque": true
+  },
+  "20303": {
+   "nom": "Lunettes de soleil aviateur classiques",
+   "description": "Lunettes de soleil aviateur à verres en goutte et fine monture métallique.\n- Très légères\n- Plusieurs coloris au choix\n- Livrées avec étui et chiffonnette",
+   "sansMarque": true,
+   "slug": "lunettes-de-soleil-aviateur-classiques",
+   "wcSlug": "lunettes-de-soleil-ray-ban-aviator-classic-licone-intemporelle"
+  },
+  "20027": {
+   "nom": "Lunettes de soleil classiques – 3 coloris",
+   "description": "Lunettes de soleil à la forme classique et intemporelle.\n- 3 coloris, dont noir à verres verts\n- Protection complète des yeux",
+   "sansMarque": true,
+   "slug": "lunettes-de-soleil-classiques-3-coloris",
+   "wcSlug": "lunettes-de-soleil-ray-ban-wayfarer-en-3-teintes"
+  },
+  "20025": {
+   "nom": "Lunettes de soleil classiques polarisées",
+   "description": "Lunettes de soleil à la forme classique, avec verres polarisés.\n- Réduisent les reflets et améliorent la vision en plein soleil\n- Pour la plage comme pour la ville",
+   "sansMarque": true,
+   "slug": "lunettes-de-soleil-classiques-polarisees",
+   "wcSlug": "lunettes-de-soleil-ray-ban-wayfarer-polarisees"
+  },
+  "19965": {
+   "nom": "Lunettes de soleil homme rectangulaires – lot de 2",
+   "description": "Lunettes de soleil rectangulaires au style classique.\n- Monture noire mate ou brillante\n- Deux paires\n- Protection UV",
+   "sansMarque": true,
+   "slug": "lunettes-de-soleil-homme-rectangulaires-lot-de-2",
+   "wcSlug": "lunette-ray-ban-homme"
+  },
+  "19959": {
+   "nom": "Lunettes de soleil rondes noir mat",
+   "description": "Lunettes de soleil à monture ronde noir mat, à la fois modernes et classiques.\n- Verres verts pour une vision nette\n- Protection UV\n- Confortables pour tous les jours",
+   "sansMarque": true,
+   "slug": "lunettes-de-soleil-rondes-noir-mat",
+   "wcSlug": "lunette-rayban"
+  },
+  "19955": {
+   "nom": "Lunettes de soleil classiques noir brillant avec bande",
+   "description": "Lunettes de soleil à monture noire brillante, au style intemporel.\n- Verres teintés avec protection UV",
+   "sansMarque": true,
+   "slug": "lunettes-de-soleil-classiques-noir-brillant-avec-bande",
+   "wcSlug": "lunettes-ray-ban-wayfarer-classiques-avec-bande"
+  },
+  "19279": {
+   "nom": "Trousse de toilette marron à dessus transparent",
+   "description": "Trousse de toilette marron à motif imprimé, avec un dessus transparent pour voir le contenu.\n- Pour le maquillage ou le voyage",
+   "sansMarque": true
+  },
+  "18893": {
+   "nom": "Sac bandoulière femme camel à chaîne dorée",
+   "sansMarque": true,
+   "slug": "sac-bandouliere-femme-camel-a-chaine-doree",
+   "wcSlug": "sac-camel-ysl"
+  },
+  "38358": {
+   "nom": "Montre chronographe homme grand cadran, accents rouges",
+   "description": "Montre homme au grand boîtier de 47 mm, de style chronographe, avec des accents rouges contrastés.\n- Look sportif et imposant\n- Mouvement à quartz",
+   "sansMarque": true,
+   "slug": "montre-chronographe-homme-grand-cadran-accents-rouges",
+   "wcSlug": "montre-swatch-3"
+  },
+  "28556": {
+   "nom": "Montre homme cadran noir et blanc, dateur à 6 h",
+   "description": "Montre homme au cadran noir et blanc, avec un dateur rond original placé à 6 h.\n- Boîtier rond à finition brillante\n- Design moderne et élégant",
+   "sansMarque": true,
+   "slug": "montre-homme-cadran-noir-et-blanc-dateur-a-6-h",
+   "wcSlug": "montre-swatch-homme"
+  },
+  "24176": {
+   "nom": "Montre chronographe homme 47 mm, accents rouges",
+   "description": "Montre homme de style chronographe, au grand boîtier de 47 mm et aux accents rouges.\n- Look sportif\n- Mouvement à quartz",
+   "sansMarque": true,
+   "slug": "montre-chronographe-homme-47-mm-accents-rouges",
+   "wcSlug": "montre-swatch-2"
+  },
+  "24172": {
+   "nom": "Montre boîtier transparent, bracelet bicolore doré",
+   "description": "Montre au boîtier transparent qui laisse voir le mécanisme, avec un bracelet métallique bicolore doré et argenté.",
+   "sansMarque": true,
+   "slug": "montre-boitier-transparent-bracelet-bicolore-dore",
+   "wcSlug": "montre-swatch-dore"
+  },
+  "24123": {
+   "nom": "Montre femme bracelet jonc ouvert – 3 coloris, coffret rouge",
+   "description": "Montre femme au bracelet jonc ouvert, à mi-chemin entre la montre et le bijou.\n- 3 modèles : doré à cadran blanc, argenté, ou doré et argenté\n- Livrée dans un coffret rouge : idéale en cadeau",
+   "sansMarque": true,
+   "slug": "montre-femme-bracelet-jonc-ouvert-3-coloris-coffret-rouge",
+   "wcSlug": "%d8%b3%d8%a7%d8%b9%d8%a9-%d9%8a%d8%af-swatch-%d9%81%d8%a7%d8%ae%d8%b1%d8%a9-%d8%a3%d9%86%d8%a7%d9%82%d8%a9-%d8%b9%d8%b5%d8%b1%d9%8a%d8%a9-%d8%a8%d9%84%d9%85%d8%b3%d8%a9-%d8%b3%d9%88%d9%8a%d8%b3"
+  },
+  "23939": {
+   "nom": "Montre homme classique argentée avec date",
+   "description": "Montre homme au boîtier argenté et à la lunette à détails dorés.\n- Cadran ivoire, aiguilles bien lisibles\n- Date affichée à 6 h\n- Bracelet métallique",
+   "sansMarque": true,
+   "slug": "montre-homme-classique-argentee-avec-date",
+   "wcSlug": "swatch-homme-classique-avec-dateur"
+  },
+  "20599": {
+   "nom": "Montre femme silicone à chiffres romains dorés",
+   "description": "Montre femme légère au bracelet en silicone souple, avec un cadran à chiffres romains dorés.\n- Confortable toute la journée\n- Pour tous les jours et les sorties entre amis",
+   "sansMarque": true,
+   "slug": "montre-femme-silicone-a-chiffres-romains-dores",
+   "wcSlug": "%e2%8c%9a-%d8%aa%d8%b4%d9%83%d9%8a%d9%84%d8%a9-%d9%85%d9%86%d9%82%d8%a7%d9%84%d8%a9-swatch-quartz-%d8%a7%d9%84%d8%a3%d9%86%d8%a7%d9%82%d8%a9-%d9%88%d8%a7%d9%84%d9%86%d8%b9%d9%88%d9%85%d8%a9"
+  },
+  "20557": {
+   "nom": "Montre unisexe boîtier transparent, bracelet silicone",
+   "description": "Montre légère au boîtier transparent et au bracelet en silicone confortable.\n- Pour homme et femme\n- Style jeune et tendance",
+   "sansMarque": true,
+   "slug": "montre-unisexe-boitier-transparent-bracelet-silicone",
+   "wcSlug": "montre-style-swatch-look-tendance"
+  },
+  "19107": {
+   "nom": "Montre femme cadran violet en spirale, bracelet acier",
+   "description": "Montre femme au cadran rond violet orné d'un motif en spirale (environ 38 mm).\n- Bracelet en acier inoxydable argenté\n- Mouvement à quartz",
+   "sansMarque": true,
+   "slug": "montre-femme-cadran-violet-en-spirale-bracelet-acier",
+   "wcSlug": "montre-swatch"
+  },
+  "39525": {
+   "nom": "Montre femme argentée et dorée à chiffres romains",
+   "description": "Montre femme au style classique : cadran argenté décoré de cercles et chiffres romains noirs.\n- Bracelet métallique bicolore argent avec ligne dorée\n- Pour tous les jours comme pour les occasions",
+   "sansMarque": true,
+   "slug": "montre-femme-argentee-et-doree-a-chiffres-romains",
+   "wcSlug": "montre-festina-femme"
+  },
+  "38378": {
+   "nom": "Montre chronographe homme 43 mm, cuir façon croco",
+   "description": "Montre homme de style chronographe, au boîtier en acier inoxydable de 43 mm.\n- Verre minéral résistant\n- Bracelet en cuir marron façon croco\n- Résiste aux éclaboussures",
+   "sansMarque": true,
+   "slug": "montre-chronographe-homme-43-mm-cuir-facon-croco",
+   "wcSlug": "montre-festina-pour-homme-3"
+  },
+  "24936": {
+   "nom": "Montre homme carrée avec date",
+   "description": "Montre homme au boîtier carré, au look fort et élégant.\n- Affichage de la date\n- Bracelet métallique",
+   "sansMarque": true,
+   "slug": "montre-homme-carree-avec-date",
+   "wcSlug": "montre-homme-copie-festina-avec-dateur"
+  },
+  "24869": {
+   "nom": "Montre chronographe homme, bracelet cuir marron ou bleu",
+   "description": "Montre homme de style chronographe, au boîtier en acier inoxydable et au bracelet en cuir marron ou bleu.",
+   "sansMarque": true,
+   "slug": "montre-chronographe-homme-bracelet-cuir-marron-ou-bleu",
+   "wcSlug": "montre-festina-pour-homme-2"
+  },
+  "23752": {
+   "nom": "Montre chronographe homme acier 43 mm, cuir marron",
+   "description": "Montre homme de style chronographe, au boîtier en acier inoxydable de 43 mm.\n- Verre minéral robuste\n- Bracelet en cuir marron façon croco\n- Résiste aux éclaboussures",
+   "sansMarque": true,
+   "slug": "montre-chronographe-homme-acier-43-mm-cuir-marron",
+   "wcSlug": "montre-festina-pour-homme"
+  },
+  "23884": {
+   "nom": "Montre chronographe homme cadran vert, bracelet acier",
+   "description": "Montre homme de style chronographe, au cadran vert et au bracelet en acier inoxydable.",
+   "sansMarque": true,
+   "slug": "montre-chronographe-homme-cadran-vert-bracelet-acier",
+   "wcSlug": "montre-homme-fistivan"
+  },
+  "23308": {
+   "nom": "Montres homme et femme à lunette cannelée",
+   "description": "Montres au style classique, avec lunette cannelée et bracelet métallique à maillons.\n- Modèles pour homme et pour femme\n- Un style chic qui se porte avec tout",
+   "sansMarque": true,
+   "slug": "montres-homme-et-femme-a-lunette-cannelee",
+   "wcSlug": "wlisth-hommes-et-femmes-montres"
+  },
+  "39264": {
+   "nom": "Montre femme argentée et dorée, cadran blanc",
+   "description": "Montre femme bicolore argent et or, au cadran blanc finement détaillé.\n- Style classique pour toutes les occasions\n- Confortable à porter\n- Belle idée cadeau",
+   "sansMarque": true,
+   "slug": "montre-femme-argentee-et-doree-cadran-blanc",
+   "wcSlug": "montre-femme-iwc"
+  },
+  "36084": {
+   "nom": "Montre élégante homme et femme, bracelet acier inoxydable",
+   "sansMarque": true,
+   "slug": "montre-elegante-homme-et-femme-bracelet-acier-inoxydable",
+   "wcSlug": "montre-chopard-femme-homme-bracelet-acier-inoxydable"
+  },
+  "21437": {
+   "nom": "Montre femme tête de serpent, bracelet cuir",
+   "description": "Montre femme dont le boîtier reprend la forme d'une tête de serpent, au style à la fois classique et audacieux.\n- Boîtier en acier inoxydable doré brillant\n- Bracelet en cuir",
+   "sansMarque": true,
+   "slug": "montre-femme-tete-de-serpent-bracelet-cuir",
+   "wcSlug": "%d9%85%d9%86%d9%82%d8%a7%d9%84%d8%a9-%d9%86%d8%b3%d8%a7%d8%a6%d9%8a%d8%a9-%d8%a8%d8%aa%d8%b5%d9%85%d9%8a%d9%85-serpenti-%d8%a7%d9%84%d8%b1%d8%a7%d9%82%d9%8a-%d8%aa%d8%b4%d9%83%d9%8a%d9%84%d8%a9"
+  },
+  "25064": {
+   "nom": "Montre femme sport chic silicone pastel, boîtier or rose",
+   "description": "Montre femme au style sportif et élégant.\n- Bracelet en silicone pastel intégré au boîtier\n- Boîtier or rose, verre minéral résistant aux rayures\n- Mouvement à quartz",
+   "sansMarque": true,
+   "slug": "montre-femme-sport-chic-silicone-pastel-boitier-or-rose",
+   "wcSlug": "montre-femme-de-marque-puma"
+  },
+  "24259": {
+   "nom": "Lunettes de soleil femme carrées épaisses avec étui",
+   "description": "Lunettes de soleil à monture carrée épaisse, à la fois audacieuses et féminines.\n- Pour une tenue décontractée ou habillée\n- Protection UV\n- Livrées avec un étui",
+   "sansMarque": true,
+   "slug": "lunettes-de-soleil-femme-carrees-epaisses-avec-etui",
+   "wcSlug": "lunettes-miu-miu-wayfarer-style-avec-etui-elegant"
+  },
+  "24257": {
+   "nom": "Lunettes de soleil ovales vintage avec étui",
+   "description": "Lunettes de soleil à monture ovale, au charme rétro des années 60.\n- Adoucissent les traits du visage\n- Protection UV\n- Livrées avec un étui",
+   "sansMarque": true,
+   "slug": "lunettes-de-soleil-ovales-vintage-avec-etui",
+   "wcSlug": "lunettes-miu-miu-ovale-avec-etui-elegent"
+  },
+  "24255": {
+   "nom": "Lunettes de soleil œil-de-chat noires avec étui",
+   "description": "Lunettes de soleil noires de forme œil-de-chat, féminines et modernes.\n- Monture légère\n- Protection UV\n- Livrées avec un étui",
+   "sansMarque": true,
+   "slug": "lunettes-de-soleil-il-de-chat-noires-avec-etui",
+   "wcSlug": "lunettes-miu-miu-cat-eye-avec-etui-elegent"
+  },
+  "24253": {
+   "nom": "Lunettes de soleil hexagonales avec étui",
+   "description": "Lunettes de soleil à monture hexagonale, pour un style original.\n- Forme qui convient à beaucoup de visages\n- Légères\n- Livrées avec un étui",
+   "sansMarque": true,
+   "slug": "lunettes-de-soleil-hexagonales-avec-etui",
+   "wcSlug": "lunettes-miu-miu-hexagon-avec-etui-elegent"
+  },
+  "24247": {
+   "nom": "Lunettes de soleil femme ovales sans monture, strass",
+   "description": "Lunettes de soleil ovales sans monture, ornées de strass.\n- Très légères\n- Un style chic pour les occasions\n- Livrées avec un étui",
+   "sansMarque": true,
+   "slug": "lunettes-de-soleil-femme-ovales-sans-monture-strass",
+   "wcSlug": "lunettes-miu-miu-rimless-avec-etui-elegent"
+  },
+  "39055": {
+   "nom": "Lunettes de soleil noires à barre droite (flat top)",
+   "description": "Lunettes de soleil noires à la barre supérieure droite, pour un look affirmé.\n- Style très tendance\n- Protection UV",
+   "sansMarque": true,
+   "slug": "lunettes-de-soleil-noires-a-barre-droite-flat-top",
+   "wcSlug": "lunettes-marc-jacobs-black-edition"
+  },
+  "24628": {
+   "nom": "Lunettes de soleil sport demi-monture noir mat avec étui",
+   "description": "Lunettes de soleil sport à demi-monture noir mat, au profil enveloppant.\n- Champ de vision large\n- Verres foncés avec protection UV\n- Idéales pour le sport et les activités en plein air\n- Livrées avec un étui",
+   "sansMarque": true,
+   "slug": "lunettes-de-soleil-sport-demi-monture-noir-mat-avec-etui",
+   "wcSlug": "lunette-police-avec-etui-elegant"
+  },
+  "25100": {
+   "nom": "Lunettes de soleil aviateur sport bicolores avec étui",
+   "description": "Lunettes de soleil de forme aviateur, avec une barre de couleur sur le dessus (noire ou rouge).\n- Style sportif\n- Protection UV\n- Livrées avec un étui",
+   "sansMarque": true,
+   "slug": "lunettes-de-soleil-aviateur-sport-bicolores-avec-etui",
+   "wcSlug": "lunettes-chic-careraa-deux-couleurs-avec-etui-elegent"
+  },
+  "24760": {
+   "nom": "Coffret montre et lunettes de soleil",
+   "description": "Coffret cadeau comprenant une montre classique (cadran blanc ou noir) et une paire de lunettes de soleil.\n- Livré dans une boîte élégante avec sac cadeau",
+   "sansMarque": true,
+   "slug": "coffret-montre-et-lunettes-de-soleil",
+   "wcSlug": "pack-montre-et-lunettes-marc-jacobs"
+  },
+  "24687": {
+   "nom": "Coffret cadeau montre et lunettes de soleil sport",
+   "description": "Coffret cadeau comprenant une montre classique (cadran blanc ou noir) et des lunettes de soleil au style sportif.\n- Livré dans une boîte élégante avec sac cadeau",
+   "sansMarque": true,
+   "slug": "coffret-cadeau-montre-et-lunettes-de-soleil-sport",
+   "wcSlug": "pack-montre-et-lunettes-police"
+  },
+  "38394": {
+   "nom": "Sac femme – 4 couleurs",
+   "description": "Sac pour femme disponible en 4 couleurs.",
+   "sansMarque": true,
+   "slug": "sac-femme-4-couleurs",
+   "wcSlug": "sac-femme-marc-jacobs"
+  },
+  "35769": {
+   "nom": "Baskets femme sport tendance – blanc, rose et gris",
+   "description": "Baskets femme au style sportif et moderne, confortables au quotidien.\n- Couleurs : blanc, rose et gris\n- Pointures : 36 à 40\n- Semelle confortable",
+   "sansMarque": true,
+   "slug": "baskets-femme-sport-tendance-blanc-rose-et-gris",
+   "wcSlug": "new-balance-2000-femme-%f0%9f%91%9f"
+  },
+  "30558": {
+   "nom": "Espadrilles légères junior et senior, du 39 au 44",
+   "sansMarque": true,
+   "slug": "espadrilles-legeres-junior-et-senior-du-39-au-44",
+   "wcSlug": "espadrille-new-balance-junior-et-senior"
+  },
+  "20177": {
+   "nom": "Cabas d'été en corde tressée",
+   "description": "Cabas d'été en corde de coton tressée, pratique pour la plage et les sorties.\n- Grand volume\n- Style décontracté",
+   "sansMarque": true,
+   "slug": "cabas-d-ete-en-corde-tressee",
+   "wcSlug": "chloe-style-chic-dete"
+  },
+  "19533": {
+   "nom": "Pull homme col polo, style chic",
+   "description": "Pull homme à col polo, au style chic et soigné.\n- Matière confortable\n- Se porte avec un jean ou un pantalon de toile\n- Pour le travail comme pour les sorties",
+   "sansMarque": true
+  },
+  "39833": {
+   "nom": "Écouteurs sans fil à réduction de bruit avec boîtier de charge",
+   "description": "Écouteurs sans fil avec réduction active du bruit et mode transparence.\n- Isolent des bruits extérieurs, ou laissent entendre l'environnement au besoin\n- Confortables à porter\n- Boîtier de charge inclus",
+   "sansMarque": true,
+   "slug": "ecouteurs-sans-fil-a-reduction-de-bruit-avec-boitier-de-charge",
+   "wcSlug": "ecouteurs-airpods-pro-2-eme-generation-clone"
+  },
+  "29138": {
+   "nom": "Écouteurs sans fil Bluetooth avec boîtier de charge",
+   "description": "Écouteurs sans fil Bluetooth, à la connexion rapide et stable.\n- Compatibles Android et iPhone\n- Confortables pour un usage quotidien\n- Boîtier de charge inclus",
+   "sansMarque": true,
+   "slug": "ecouteurs-sans-fil-bluetooth-avec-boitier-de-charge",
+   "wcSlug": "airpods-3rd-generation-clone-high-copy"
+  },
+  "18597": {
+   "nom": "Lisseur cheveux plaques titane, 230 °C, écran LED",
+   "description": "Lisseur à plaques en titane très lisses, qui glissent facilement sur les cheveux.\n- Jusqu'à 230 °C\n- Technologie ionique\n- Température réglable, affichée sur écran LED",
+   "sansMarque": true,
+   "slug": "lisseur-cheveux-plaques-titane-230-c-ecran-led",
+   "wcSlug": "lisser-babyliss-pro-nano-titanium-de-couleur-bleue"
+  },
+  "27166": {
+   "nom": "Boîte cadeau en forme de pomme – boîte à bijoux",
+   "description": "Boîte à bijoux en forme de pomme, à offrir pour un anniversaire, la fête des mères ou la Saint-Valentin.\n- Couleurs : rouge, rose ou vert\n- Dimensions : 11,6 x 12 x 12 cm",
+   "sansMarque": true,
+   "slug": "boite-cadeau-en-forme-de-pomme-boite-a-bijoux",
+   "wcSlug": "nouvelle-boite-cadeau-apple-boite-a-bijoux"
+  },
+  "32120": {
+   "nom": "Sac à dos scolaire ergonomique grande capacité",
+   "sansMarque": true,
+   "slug": "sac-a-dos-scolaire-ergonomique-grande-capacite",
+   "wcSlug": "sac-a-dos-stylish-back-to-school-backpack-clone"
+  },
+  "32126": {
+   "nom": "Sac à dos scolaire ergonomique – rentrée",
+   "sansMarque": true,
+   "slug": "sac-a-dos-scolaire-ergonomique-rentree",
+   "wcSlug": "stylish-back-to-school-backpack-perfect-for-the-new-school-year-clone"
+  },
+  "31614": {
+   "nom": "Bande jointive pour carrelage argent 10 mm x 50 m",
+   "sansMarque": true,
+   "slug": "bande-jointive-pour-carrelage-argent-10-mm-x-50-m",
+   "wcSlug": "boss-tape-bande-jointive-entre-carreaux-argent-10mmx50m-copie"
+  },
+  "19349": {
+   "nom": "Kit vidéosurveillance couleur jour et nuit 5MP – 4 caméras",
+   "description": "Kit de vidéosurveillance avec enregistreur XVR et 4 caméras 5MP.\n- Image en couleur jour et nuit, même avec peu de lumière\n- Détection de mouvement avec alertes\n- Pour la maison ou le commerce",
+   "sansMarque": true,
+   "slug": "kit-videosurveillance-couleur-jour-et-nuit-5mp-4-cameras",
+   "wcSlug": "pack-hikvsion-coipe-orginale-5mp-4p"
+  },
+  "24648": {
+   "nom": "Montre femme bicolore or et argent avec boîte",
+   "description": "Montre femme au boîtier ovale bicolore or et argent, avec un mouvement à quartz.\n- Livrée dans sa boîte : idéale en cadeau",
+   "sansMarque": true,
+   "slug": "montre-femme-bicolore-or-et-argent-avec-boite",
+   "wcSlug": "montre-femme-cartier-avec-box"
+  },
+  "24646": {
+   "nom": "Montre femme élégante avec date, bracelet métal",
+   "description": "Montre femme au design raffiné, avec un bracelet métallique et un cadran élégant.\n- Affichage de la date\n- Plusieurs couleurs au choix\n- Légère et confortable pour tous les jours\n- Belle idée cadeau",
+   "sansMarque": true,
+   "slug": "montre-femme-elegante-avec-date-bracelet-metal",
+   "wcSlug": "montre-rolex-femme-avec-dateur"
+  },
+  "25145": {
+   "nom": "Lunettes de soleil aviateur légères – noir ou marron, avec étui",
+   "description": "Lunettes de soleil de forme aviateur, solides et très légères.\n- Monture résistante aux chocs et souple, qui s'adapte bien au visage\n- Verres avec protection UV 100 %, vision nette en plein soleil\n- Deux coloris : noir ou marron\n- Livrées avec un étui et une chiffonnette",
+   "sansMarque": true,
+   "slug": "lunettes-de-soleil-aviateur-legeres-noir-ou-marron-avec-etui",
+   "wcSlug": "lunettes-chic-ray-ban-avec-etui-elegent"
+  },
+  "24178": {
+   "nom": "Montre femme acier, cadran anthracite, jour et date",
+   "description": "Montre au boîtier et au bracelet en acier inoxydable, mouvement à quartz.\n- Cadran gris anthracite ou noir, accents dorés sur la lunette et les petits cadrans\n- Affichage du jour et de la date",
+   "sansMarque": true,
+   "slug": "montre-femme-acier-cadran-anthracite-jour-et-date",
+   "wcSlug": "%d8%b3%d8%a7%d8%b9%d8%a9-%d8%a7%d9%86%d9%8a%d9%82%d8%a9-%d8%b9%d8%b5%d8%b1%d9%8a%d8%a9-%d9%86%d8%b3%d8%a7%d8%a6%d9%8a%d8%a9"
+  },
+  "23742": {
+   "nom": "Lunettes de soleil carrées sport, verres miroir rouges",
+   "description": "Lunettes de soleil rectangulaires à dessus plat, au style sportif et moderne.\n- Monture noir mat légère\n- Verres à effet miroir rouge-orangé, avec protection UV\n- Branches robustes pour un bon maintien",
+   "sansMarque": true
+  }
+ }
+}

@@ -1,3 +1,4 @@
+import { texteProduit, texteVersHtml } from '@/lib/textes-produits';
 import { NextResponse } from 'next/server';
 import { nettoyerDescription } from '@/lib/textes';
 
@@ -19,6 +20,7 @@ export const revalidate = 3600; // 1h
 interface WCImage { src: string }
 interface WCMeta { key: string; value: string }
 interface WCProduct {
+  id: number;
   sku: string;
   name: string;
   slug: string;
@@ -37,7 +39,7 @@ const DESCRIPTION_MAX = 5000;
 async function fetchAllProducts(): Promise<WCProduct[]> {
   const products: WCProduct[] = [];
   let page = 1;
-  const fields = 'sku,name,slug,description,short_description,regular_price,price,stock_status,images,meta_data';
+  const fields = 'id,sku,name,slug,description,short_description,regular_price,price,stock_status,images,meta_data';
 
   while (true) {
     const url = new URL(`${WC_URL}/wp-json/wc/v3/products`);
@@ -95,16 +97,18 @@ function toRow(p: WCProduct): string[] | null {
   const img = imageUrl(p);
   if (!img) return null;
 
-  const description = stripHtml(nettoyerDescription(p.description || p.short_description) || p.name);
+  const t = texteProduit(p.id);
+  const nom = t?.nom ?? p.name;
+  const description = stripHtml((t?.description ? texteVersHtml(t.description) : nettoyerDescription(p.description || p.short_description)) || nom);
 
   return [
     p.sku,
-    stripHtml(p.name).slice(0, TITLE_MAX),
+    stripHtml(nom).slice(0, TITLE_MAX),
     description.slice(0, DESCRIPTION_MAX),
     p.stock_status === 'instock' ? 'in stock' : 'out of stock',
     'new',
     `${priceVal.toFixed(2)} TND`,
-    `${SITE}/produit/${p.slug}`,
+    `${SITE}/produit/${t?.slug ?? p.slug}`,
     img,
     'shop.toprix.tn',
   ];

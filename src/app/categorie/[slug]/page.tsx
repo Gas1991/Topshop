@@ -3,7 +3,8 @@ import ShopClient from '@/components/ShopClient';
 import { Suspense } from 'react';
 import { notFound, permanentRedirect } from 'next/navigation';
 import JsonLd from '@/components/JsonLd';
-import { breadcrumbLd, SITE_URL } from '@/lib/seo';
+import { breadcrumbLd, SITE_URL, titrePage } from '@/lib/seo';
+import { texteCategorie, IntroCategorie, SuiteCategorie, faqLd } from '@/components/TexteCategorie';
 
 export const revalidate = 3600;
 
@@ -24,9 +25,10 @@ export async function generateMetadata({
   const category = await api.categories.bySlug(slug).catch(() => null);
   if (!category || category.ancienne) return {};
   return {
-    title: `${category.name}${page > 1 ? ` — page ${page}` : ''} — shop.toprix.tn`,
-    description: `Découvrez nos produits ${category.name} en Tunisie. Livraison partout dans le pays, paiement à la livraison.`,
-    alternates: { canonical: `/categorie/${slug}${page > 1 ? `?page=${page}` : ''}` },
+    title: titrePage(category.name, page > 1 ? ` — page ${page}` : ''),
+    description: texteCategorie(category.slug)?.description
+      ?? `Découvrez nos produits ${category.name} en Tunisie. Livraison partout dans le pays, paiement à la livraison.`,
+    alternates: { canonical: `/categorie/${category.slug}${page > 1 ? `?page=${page}` : ''}` },
   };
 }
 
@@ -56,8 +58,12 @@ export default async function CategoryPage({
     .byCategoryPaged(category.ids, currentPage)
     .catch(() => ({ data: [], total: 0, totalPages: 1 }));
 
+  // texte de la categorie : seulement en page 1 (pas de texte repete sur les pages suivantes)
+  const texte = currentPage === 1 ? texteCategorie(category.slug) : undefined;
+
   return (
     <Suspense>
+      {texte && <JsonLd data={faqLd(texte)} />}
       <JsonLd data={breadcrumbLd([
         { name: 'Accueil', path: '/' },
         { name: 'Boutique', path: '/shop' },
@@ -86,6 +92,8 @@ export default async function CategoryPage({
         totalPages={totalPages}
         baseUrl={`/categorie/${slug}`}
         activeCat={slug}
+        intro={texte && <IntroCategorie texte={texte} />}
+        apres={texte && <SuiteCategorie texte={texte} nom={category.name} />}
       />
     </Suspense>
   );

@@ -5,11 +5,13 @@
 
 import { categorieFr, slugFr, CATEGORIES_EN_DERNIER } from './categories';
 import { decodeEntities } from './seo';
-import { nettoyerDescription } from './textes';
+import { nettoyerDescription, casseNom } from './textes';
+import { texteProduit, texteVersHtml, slugPourWc } from './textes-produits';
 
 const WC_URL    = process.env.NEXT_PUBLIC_WC_URL    || 'https://shop.toprix.tn';
 const WC_KEY    = process.env.WC_CONSUMER_KEY        || '';
 const WC_SECRET = process.env.WC_CONSUMER_SECRET     || '';
+const SITE_PUBLIC = process.env.NEXT_PUBLIC_SITE_URL || 'https://shop.toprix.tn';
 
 async function wcFetch<T>(endpoint: string, params: Record<string, string | number> = {}, revalidate = 60): Promise<T> {
   const url = new URL(`${WC_URL}/wp-json/wc/v3/${endpoint}`);
@@ -101,11 +103,15 @@ function franciser<T>(data: T): T {
   if (!Array.isArray(data)) return data;
   return data.map(item => {
     if (item && Array.isArray(item.categories)) {
+      const t = typeof item.id === 'number' ? texteProduit(item.id) : undefined;
       return {
         ...item,
-        ...(typeof item.name === 'string' ? { name: decodeEntities(item.name) } : {}),
-        ...(typeof item.description === 'string' ? { description: nettoyerDescription(item.description) } : {}),
-        ...(typeof item.short_description === 'string' ? { short_description: nettoyerDescription(item.short_description) } : {}),
+        ...(typeof item.name === 'string' ? { name: t?.nom ?? casseNom(decodeEntities(item.name)) } : {}),
+        ...(typeof item.description === 'string' ? { description: t?.description ? texteVersHtml(t.description) : nettoyerDescription(item.description) } : {}),
+        ...(typeof item.short_description === 'string' ? { short_description: t?.description ? '' : nettoyerDescription(item.short_description) } : {}),
+        // produit renomme : nouvelle adresse, et plus aucune trace de l'ancienne (qui pouvait contenir une marque)
+        ...(t?.slug ? { slug: t.slug, permalink: `${SITE_PUBLIC}/produit/${t.slug}` } : {}),
+        ...(t?.sansMarque ? { tags: [] } : {}),
         categories: item.categories.map((c: { name: string; slug: string }) => ({
           ...c,
           name: categorieFr(decodeEntities(c.name)).name,
@@ -160,7 +166,7 @@ export const api = {
 
     bySlug: async (slug: string) => {
       // status=publish : un produit masque (brouillon, ex. rupture Shipper) ne doit pas etre accessible par son URL
-      const products = await wcFetch<WCProduct[]>('products', { slug, status: 'publish' });
+      const products = await wcFetch<WCProduct[]>('products', { slug: slugPourWc(slug), status: 'publish' });
       return products[0] || null;
     },
 

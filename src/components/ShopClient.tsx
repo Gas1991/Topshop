@@ -135,11 +135,15 @@ interface ShopClientProps {
   totalPages: number;
   baseUrl: string;
   activeCat?: string;
+  /** Texte court affiche sous le titre (page categorie). */
+  intro?: React.ReactNode;
+  /** Contenu affiche apres la liste des produits (texte, questions-reponses). */
+  apres?: React.ReactNode;
 }
 
 type SortKey = 'date' | 'price_asc' | 'price_desc' | 'rating' | 'name';
 
-export default function ShopClient({ products, categories, title, total, currentPage, totalPages, baseUrl, activeCat }: ShopClientProps) {
+export default function ShopClient({ products, categories, title, total, currentPage, totalPages, baseUrl, activeCat, intro, apres }: ShopClientProps) {
   const router = useRouter();
   const searchParams = useSearchParams();
 
@@ -500,6 +504,7 @@ export default function ShopClient({ products, categories, title, total, current
             {totalPages > 1 && <> — page <strong>{currentPage}</strong> sur <strong>{totalPages}</strong></>}
           </span>
         </div>
+        {intro}
 
         <div className="sc-layout">
           {/* Sidebar (desktop) */}
@@ -554,6 +559,7 @@ export default function ShopClient({ products, categories, title, total, current
 
             {/* Pagination */}
             <Pagination currentPage={currentPage} totalPages={totalPages} baseUrl={baseUrl} />
+            {apres}
           </div>
         </div>
       </div>

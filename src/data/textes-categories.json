@@ -1,0 +1,185 @@
+{
+  "_explication": "Textes des plus grandes categories (action 10, audit SEO du 08/12/2026). Cle = adresse francaise (/categorie/<cle>). intro : paragraphes separes par une ligne vide ; le premier s'affiche au-dessus des produits, la suite et les questions en dessous. Chaque categorie a ses propres questions : ne pas reprendre les memes d'une categorie a l'autre.",
+  "categories": {
+    "maison-et-bureau": {
+      "description": "Rangement, décoration, éclairage, linge et petits équipements pour la maison et le bureau, livrés partout en Tunisie. Paiement à la livraison.",
+      "intro": "La catégorie Maison et bureau rassemble tout ce qui rend un intérieur plus pratique et plus agréable : rangement, décoration, éclairage, linge de maison, entretien et petits équipements pour travailler chez soi.\n\nVous y trouverez des objets du quotidien à petit prix, comme les boîtes de rangement, les guirlandes lumineuses ou les produits anti-insectes, mais aussi des articles plus importants, comme les plaques de cuisson, les humidificateurs ou les lampes design. La moitié des produits coûte moins de 60 dinars.\n\nPour aller plus vite, passez par les sous-catégories : Décoration pour embellir une pièce, Cuisine pour les ustensiles, Rangement pour gagner de la place, Éclairage pour les lampes et les guirlandes.",
+      "faq": [
+        { "q": "Comment aménager un petit coin bureau dans un appartement ?", "a": "Choisissez un plan de travail près d'une fenêtre, ajoutez une lampe de bureau pour le soir et des boîtes ou organiseurs pour libérer la surface. Une étagère murale permet de ranger sans prendre de place au sol." },
+        { "q": "Quels objets rendent une maison plus pratique sans gros travaux ?", "a": "Les organiseurs de tiroirs, les crochets adhésifs, les paniers de rangement et les lampes à détecteur de mouvement s'installent en quelques minutes, sans perceuse pour la plupart." },
+        { "q": "Comment éloigner les cafards de la cuisine ?", "a": "Gardez les surfaces propres et sèches, bouchez les fissures et placez un gel anti-cafards en petits points près des zones de passage : derrière l'évier, sous le frigo et le long des plinthes, hors de portée des enfants." }
+      ]
+    },
+    "mode": {
+      "description": "Vêtements, sacs, montres, lunettes et bijoux pour femme, homme et enfant, à petits prix et livrés partout en Tunisie. Paiement à la livraison.",
+      "intro": "Notre rayon Mode habille toute la famille : ensembles et pulls, chaussures et bottes, sacs, montres, lunettes de soleil, bijoux et petits accessoires.\n\nLa plupart des articles coûtent entre 30 et 90 dinars, de quoi renouveler une tenue ou trouver un cadeau sans se ruiner. Les accessoires sont classés par public : Accessoires femme, Accessoires homme, Montres, ainsi que des rubriques pour les enfants.\n\nPour les vêtements et les chaussures, vérifiez les tailles indiquées dans la fiche de chaque produit avant de commander : elles varient d'un modèle à l'autre.",
+      "faq": [
+        { "q": "Comment trouver ma taille quand j'achète un vêtement en ligne ?", "a": "Mesurez un vêtement qui vous va bien (largeur de poitrine, longueur) et comparez avec les tailles indiquées sur la fiche. Entre deux tailles, prenez la plus grande pour un pull ou une veste." },
+        { "q": "Quel accessoire offrir quand on ne connaît pas la taille ?", "a": "Une montre, un sac, une paire de lunettes de soleil ou un porte-bijoux : aucune taille à deviner. Les coffrets montre et bijou sont déjà présentés comme un cadeau." },
+        { "q": "Comment entretenir un pull pour qu'il ne bouloche pas ?", "a": "Lavez-le à l'envers, à froid, avec un programme délicat, et séchez-le à plat. Si des bouloches apparaissent, une brosse anti-peluches électrique les retire en quelques passages." }
+      ]
+    },
+    "maison": {
+      "description": "Décoration, linge de bain, housses, lampes et accessoires pour embellir chaque pièce de la maison. Livraison partout en Tunisie.",
+      "intro": "Cette catégorie est consacrée à l'intérieur de la maison : salon, chambre et salle de bain. On y trouve des statues et vases décoratifs, des miroirs, des lampes de table, des guirlandes, des housses de canapé, des serviettes et des ensembles d'accessoires de salle de bain.\n\nCe sont souvent de petites touches qui changent l'ambiance d'une pièce sans refaire toute la décoration : une housse neuve sur un vieux canapé, une lampe d'appoint au salon, un set assorti dans la salle de bain.\n\nLes prix démarrent à quelques dinars ; la plupart des articles coûtent entre 30 et 80 dinars.",
+      "faq": [
+        { "q": "Comment donner un coup de neuf au salon avec un petit budget ?", "a": "Une housse de canapé, deux ou trois objets décoratifs dans la même couleur et une lampe d'appoint à lumière chaude suffisent souvent à transformer la pièce." },
+        { "q": "Comment choisir une housse de canapé à la bonne taille ?", "a": "Mesurez la largeur du canapé d'un accoudoir à l'autre et comparez avec les dimensions de la fiche. Les housses extensibles s'adaptent à plusieurs tailles : vérifiez la fourchette indiquée." },
+        { "q": "Quels accessoires choisir pour une salle de bain assortie ?", "a": "Un ensemble distributeur de savon, porte-brosse à dents et porte-savon dans la même matière, avec des serviettes d'une couleur proche, donne tout de suite un aspect soigné." }
+      ]
+    },
+    "ustensiles-de-cuisine": {
+      "description": "Couteaux, poêles, plats à four, boîtes de conservation, porte-épices et accessoires pour cuisiner au quotidien. Livraison partout en Tunisie.",
+      "intro": "Les ustensiles de cuisine rassemblent le matériel de tous les jours : couteaux, poêles et crêpières, plats à four, ménagères et services à couverts, thermos, mugs, boîtes de conservation et sacs de congélation.\n\nVous y trouverez aussi de quoi organiser la cuisine : porte-épices tournants, plateaux, corbeilles à fruits, bonbonnières et supports pour micro-ondes. C'est souvent ce qui fait gagner le plus de temps au moment de cuisiner.\n\nCette catégorie regroupe plusieurs rayons qui portaient le même nom : tout est désormais réuni sur une seule page.",
+      "faq": [
+        { "q": "Quels ustensiles sont indispensables pour équiper une première cuisine ?", "a": "Un bon couteau de chef, une planche à découper, une poêle, une casserole, un plat à four, quelques boîtes de conservation et des couverts. Le reste peut venir petit à petit." },
+        { "q": "Comment conserver les aliments plus longtemps au congélateur ?", "a": "Utilisez des sacs de congélation à fermeture zip, chassez l'air avant de fermer et notez la date dessus. Congelez en petites portions : elles décongèlent plus vite et sans gaspillage." },
+        { "q": "Comment garder un couteau bien aiguisé ?", "a": "Coupez sur une planche en bois ou en plastique, jamais sur du verre ou du marbre, lavez-le à la main et rangez-le à part pour protéger la lame." }
+      ]
+    },
+    "electronique": {
+      "description": "Box Android TV, caméras de surveillance, alarmes, supports TV, télécommandes et objets connectés, livrés partout en Tunisie.",
+      "intro": "La catégorie Électronique couvre l'image, la sécurité et la maison connectée : box Android TV pour regarder applications et chaînes sur votre télévision, caméras de surveillance Wi-Fi ou 4G, kits d'alarme sans fil, thermostats intelligents, supports TV fixes ou mobiles et télécommandes de remplacement.\n\nLes prix vont d'une petite télécommande à quelques dinars jusqu'aux kits de vidéosurveillance complets pour une maison ou un commerce.\n\nAvant de commander, vérifiez dans la fiche la compatibilité avec votre matériel : taille d'écran pour un support, type de connexion (Wi-Fi, carte SIM) pour une caméra.",
+      "faq": [
+        { "q": "Caméra Wi-Fi ou caméra 4G : laquelle choisir ?", "a": "La caméra Wi-Fi convient si la connexion internet arrive bien à l'endroit filmé. La caméra 4G fonctionne avec une carte SIM : c'est la solution pour un terrain, un chantier ou une maison sans internet." },
+        { "q": "À quoi sert une box Android TV ?", "a": "Elle transforme une télévision ordinaire en télévision connectée : YouTube, applications de streaming et navigation sur internet, via la prise HDMI et une connexion Wi-Fi ou un câble réseau." },
+        { "q": "Comment choisir un support mural pour sa télévision ?", "a": "Vérifiez trois choses sur la fiche : la taille d'écran acceptée (par exemple 32 à 50 pouces), le poids maximal et l'écartement des trous à l'arrière de la télévision (norme VESA)." }
+      ]
+    },
+    "cuisine": {
+      "description": "Balances, presse-agrumes, égouttoirs, boîtes de rangement et accessoires malins pour une cuisine pratique. Livraison partout en Tunisie.",
+      "intro": "Dans cette catégorie, l'accent est mis sur l'organisation et les accessoires malins de la cuisine : balances électroniques pour peser au gramme près, paniers d'égouttage pour l'évier, boîtes et sacs de rangement, porte-épices, presse-agrumes électriques et petits gadgets qui simplifient la préparation des repas.\n\nCes articles prennent peu de place et rendent service tous les jours. La plupart coûtent moins de 50 dinars.\n\nPour les couteaux, poêles et plats à four, consultez aussi la catégorie Ustensiles de cuisine ; pour les robots et mixeurs, la catégorie Petits appareils.",
+      "faq": [
+        { "q": "Une balance de cuisine électronique est-elle vraiment utile ?", "a": "Oui, surtout en pâtisserie, où les quantités doivent être précises. La fonction tare permet de peser directement dans le bol, sans calcul." },
+        { "q": "Comment gagner de la place dans une petite cuisine ?", "a": "Exploitez la hauteur avec des étagères et des boîtes empilables, posez un égouttoir au-dessus de l'évier et regroupez les épices sur un porte-épices tournant." },
+        { "q": "Comment ranger les épices pour qu'elles gardent leur goût ?", "a": "Dans des pots bien fermés, à l'abri de la lumière et loin de la plaque de cuisson : la chaleur et l'humidité leur font perdre leur arôme." }
+      ]
+    },
+    "decoration": {
+      "description": "Statues, vases, miroirs, lampes, guirlandes et objets déco pour personnaliser votre intérieur, livrés partout en Tunisie.",
+      "intro": "Le rayon Décoration propose des objets pour donner du caractère à une pièce : statues en résine (éléphant, mouton, femme africaine), vases en métal, miroirs décoratifs, lampes de table, guirlandes à motifs, corbeilles et calendriers.\n\nLes prix se situent entre 12 et 435 dinars, avec une majorité d'articles autour de 45 dinars : de quoi composer une étagère ou une table basse sans gros budget.\n\nAstuce : les références comme « 4-32-25 » indiquent souvent un modèle et ses dimensions. Vérifiez toujours la hauteur dans la fiche avant de commander, pour être sûr que l'objet trouvera sa place.",
+      "faq": [
+        { "q": "Comment disposer des objets décoratifs sur une étagère ?", "a": "Regroupez-les par trois, en variant les hauteurs, et laissez de l'espace vide autour. Une même couleur ou une même matière relie l'ensemble." },
+        { "q": "Un miroir peut-il agrandir visuellement une pièce ?", "a": "Oui : placé face à une fenêtre, il renvoie la lumière naturelle et donne une impression de profondeur. C'est l'astuce la plus simple pour un couloir ou une petite entrée." },
+        { "q": "Comment nettoyer une statue en résine ?", "a": "Avec un chiffon doux légèrement humide, sans produit abrasif ni alcool, puis séchez aussitôt. Un pinceau souple retire la poussière dans les reliefs." }
+      ]
+    },
+    "jardin-et-plein-air": {
+      "description": "Mobilier pliable, bâches, voiles d'ombrage, lampes solaires, barbecues et équipement de camping pour profiter de l'extérieur.",
+      "intro": "Jardin et plein air réunit le nécessaire pour profiter de l'extérieur, à la maison comme en sortie : tables et chaises pliables, bâches et voiles d'ombrage, lampes solaires et projecteurs, guirlandes lumineuses étanches, lanternes de camping, lampes torches et accessoires de barbecue.\n\nCes produits sont pensés pour la terrasse, la cour, le toit ou les sorties à la plage et en forêt. Beaucoup fonctionnent sans électricité, grâce à un panneau solaire ou à une batterie rechargeable.\n\nPour l'éclairage seul, voyez aussi la catégorie Éclairage extérieur.",
+      "faq": [
+        { "q": "Comment protéger une terrasse du soleil d'été ?", "a": "Une voile d'ombrage tendue entre des points d'accroche bloque une grande partie des rayons, tout en laissant passer l'air. Pour couvrir du matériel, préférez une bâche imperméable avec œillets." },
+        { "q": "Faut-il des piles ou une prise pour les lampes solaires ?", "a": "Non. Elles se rechargent le jour avec leur panneau et s'allument seules à la nuit tombée. Placez-les là où elles reçoivent plusieurs heures de soleil direct." },
+        { "q": "Que prévoir pour une sortie camping d'une nuit ?", "a": "Une lanterne LED rechargeable, une lampe torche, une bâche pour le sol, des chaises pliables et une glacière. Rechargez toutes les batteries la veille du départ." }
+      ]
+    },
+    "montres": {
+      "description": "Montres femme et homme, coffrets montre et bijoux, montres connectées : modèles classiques, sport ou habillés à petits prix.",
+      "intro": "Notre catégorie Montres propose des modèles pour femme et pour homme : montres classiques à bracelet métallique ou en cuir, modèles de style chronographe, montres carrées, montres-bijoux, ainsi que des coffrets qui associent une montre à un collier, un bracelet ou des lunettes.\n\nLes prix vont d'environ 22 à 150 dinars. La plupart des montres fonctionnent avec un mouvement à quartz, précis et sans entretien hormis le changement de pile.\n\nLes coffrets sont présentés comme un cadeau, prêts à offrir pour un anniversaire, une fête ou une réussite.",
+      "faq": [
+        { "q": "Comment choisir une montre selon la taille de son poignet ?", "a": "Pour un poignet fin, un cadran de 28 à 36 mm reste élégant ; pour un poignet large, 40 mm et plus. Le diamètre du boîtier est indiqué dans la fiche quand il est connu." },
+        { "q": "Comment raccourcir un bracelet de montre métallique ?", "a": "On retire un ou plusieurs maillons en poussant leurs goupilles, dans le sens de la flèche gravée à l'intérieur du bracelet. Un horloger le fait en quelques minutes." },
+        { "q": "Que veut dire « étanche 5 ATM » ?", "a": "La montre résiste aux éclaboussures, à la pluie et au lavage des mains, mais pas à la plongée. Pour nager, il faut au moins 10 ATM." }
+      ]
+    },
+    "accessoires-femme": {
+      "description": "Porte-bijoux, montres, bijoux, lunettes, chouchous et porte-clés pour femme : idées cadeaux à petits prix, livrées partout en Tunisie.",
+      "intro": "Les accessoires femme regroupent les petites pièces qui complètent une tenue : montres, colliers et parures, bracelets, lunettes de soleil, chouchous et pinces pour cheveux, porte-clés, ainsi que de jolis porte-bijoux et boîtes à bijoux pour tout ranger.\n\nC'est aussi le bon rayon pour trouver un cadeau : la plupart des articles coûtent entre 20 et 80 dinars, et beaucoup sont livrés dans une boîte.\n\nPour les montres seules, la catégorie Montres en propose davantage.",
+      "faq": [
+        { "q": "Comment ranger ses bijoux pour qu'ils ne s'emmêlent pas ?", "a": "Suspendez les colliers sur un porte-bijoux, gardez les bagues et boucles d'oreilles dans une boîte à compartiments, et rangez chaque chaîne fine fermée." },
+        { "q": "Comment éviter qu'un bijou fantaisie ne noircisse ?", "a": "Retirez-le avant la douche, le sport et la mer, mettez le parfum avant de l'enfiler et rangez-le au sec. Les bijoux en acier inoxydable craignent beaucoup moins l'eau." },
+        { "q": "Quel accessoire offrir à une adolescente ?", "a": "Un porte-bijoux original, un lot de chouchous, une montre colorée ou une paire de lunettes de soleil : des cadeaux utiles qui suivent la mode." }
+      ]
+    },
+    "accessoires-homme": {
+      "description": "Montres, lunettes de soleil, portefeuilles, bracelets et coffrets cadeaux pour homme, livrés partout en Tunisie.",
+      "intro": "Cette catégorie réunit les accessoires masculins : montres en acier, en cuir ou en silicone, lunettes de soleil de toutes formes, portefeuilles, bracelets en pierre ou en acier, ainsi que des coffrets qui associent plusieurs pièces.\n\nLes coffrets de cinq pièces (montre, bracelet, collier…) et les packs montre et portefeuille sont pratiques à offrir : tout est déjà assorti.\n\nLa plupart des articles coûtent entre 40 et 90 dinars.",
+      "faq": [
+        { "q": "Comment assortir sa montre au reste de sa tenue ?", "a": "Accordez le bracelet à la ceinture et aux chaussures : cuir marron avec cuir marron, métal argenté avec une tenue sobre. Une montre en silicone reste réservée au sport et au décontracté." },
+        { "q": "Quelle forme de lunettes de soleil choisir selon son visage ?", "a": "Un visage rond s'équilibre avec une monture carrée ou rectangulaire ; un visage carré avec une monture ronde ou aviateur. Un visage ovale peut presque tout porter." },
+        { "q": "Que mettre dans un coffret cadeau pour homme ?", "a": "Une montre, un bracelet assorti et un portefeuille forment un trio apprécié. Nos packs réunissent déjà plusieurs pièces dans une boîte prête à offrir." }
+      ]
+    },
+    "auto-et-moto": {
+      "description": "Rangement voiture, supports téléphone, aspirateurs, compresseurs, produits d'entretien et accessoires moto, livrés partout en Tunisie.",
+      "intro": "Auto et moto rassemble les accessoires pour rouler plus confortablement et garder son véhicule en bon état : organiseurs de sièges et filets de rangement, porte-gobelets, supports de téléphone, transmetteurs FM Bluetooth, aspirateurs sans fil, pompes de gonflage électriques, démarreurs de batterie et projecteurs LED.\n\nCôté entretien, vous trouverez des produits pour le tableau de bord, des anti-buée pour les vitres et des additifs moteur.\n\nLa plupart des articles se branchent sur la prise allume-cigare (12 V) ou se rechargent en USB.",
+      "faq": [
+        { "q": "Comment ranger efficacement l'intérieur d'une voiture ?", "a": "Un organiseur accroché au dos des sièges, un filet entre les deux sièges avant et une boîte dans le coffre suffisent pour que chaque objet ait sa place." },
+        { "q": "À quoi sert un démarreur de batterie portable ?", "a": "Il redémarre une voiture dont la batterie est à plat, sans autre véhicule ni câbles. Beaucoup de modèles servent aussi de batterie externe et de lampe de secours." },
+        { "q": "Comment éviter la buée sur le pare-brise en hiver ?", "a": "Nettoyez l'intérieur de la vitre, appliquez un spray anti-buée et utilisez la ventilation dirigée vers le pare-brise avec la climatisation, qui assèche l'air." }
+      ]
+    },
+    "jouets": {
+      "description": "Jouets d'éveil en bois, jeux de société, puzzles, cuisines pour enfants, voitures télécommandées et jeux d'extérieur. Livraison en Tunisie.",
+      "intro": "Le rayon Jouets s'adresse aux enfants de tous âges : jouets d'éveil en bois inspirés de la pédagogie Montessori, puzzles éducatifs, cuisines et dînettes, jeux de société pour toute la famille, voitures et engins télécommandés, toupies volantes, jeux de construction et balançoires.\n\nBeaucoup de ces jouets aident à développer la motricité, la logique ou l'imagination tout en amusant. La plupart coûtent entre 20 et 60 dinars.\n\nVérifiez l'âge conseillé indiqué sur la fiche : les petites pièces ne conviennent pas aux enfants de moins de 3 ans.",
+      "faq": [
+        { "q": "Qu'est-ce qu'un jouet Montessori ?", "a": "C'est un jouet simple, souvent en bois, qui laisse l'enfant manipuler et découvrir seul : formes à encastrer, chiffres, serrures à ouvrir. Il développe la concentration et l'autonomie." },
+        { "q": "Quel jouet offrir à un enfant de 3 à 5 ans ?", "a": "Une cuisine pour enfants, un puzzle en bois, des blocs de construction ou un jeu d'équilibre : ils encouragent l'imagination et se jouent seul ou à plusieurs." },
+        { "q": "Comment occuper les enfants sans écran pendant les vacances ?", "a": "Un jeu de société multifonction, des jeux d'adresse et une balançoire pour l'extérieur permettent de varier les activités tout au long de la journée." }
+      ]
+    },
+    "telephones-et-tablettes": {
+      "description": "Coques, chargeurs, câbles, batteries externes, supports et écouteurs pour smartphone et tablette, livrés partout en Tunisie.",
+      "intro": "La catégorie Téléphones et tablettes couvre les accessoires du quotidien : coques en silicone, chargeurs secteur et voiture, câbles USB-C et Lightning, batteries externes, supports de voiture ou de bureau, écouteurs sans fil et manettes de jeu pour mobile.\n\nLes petits accessoires démarrent à quelques dinars, et la plupart des articles coûtent moins de 50 dinars.\n\nAvant de commander, vérifiez le type de prise de votre téléphone (USB-C, Lightning ou micro-USB) et, pour une coque, le modèle exact de votre appareil.",
+      "faq": [
+        { "q": "Comment savoir si un chargeur convient à mon téléphone ?", "a": "Regardez la prise (USB-C, Lightning ou micro-USB) et la puissance. Un chargeur plus puissant que nécessaire n'abîme pas le téléphone : celui-ci ne prend que ce dont il a besoin." },
+        { "q": "Quelle capacité de batterie externe choisir ?", "a": "10 000 mAh permettent environ deux recharges complètes d'un smartphone : c'est idéal au quotidien. Pour un voyage de plusieurs jours, visez 20 000 mAh." },
+        { "q": "Support de téléphone magnétique ou à pince : lequel choisir pour la voiture ?", "a": "Le magnétique est plus rapide : on pose le téléphone et il tient. Le support à pince ou à ventouse convient à toutes les tailles sans plaque à coller." }
+      ]
+    },
+    "bricolage-et-outils": {
+      "description": "Caisses à outils, perceuses, nettoyeurs haute pression, souffleurs, adhésifs et équipements de protection pour vos travaux.",
+      "intro": "Bricolage et outils propose le matériel pour les petits travaux et l'entretien de la maison : caisses à outils complètes, tournevis multifonctions, perceuses, mini-tronçonneuses, nettoyeurs haute pression sans fil, souffleurs, chariots de transport, rubans adhésifs de réparation et bandes antidérapantes.\n\nVous y trouverez aussi des équipements de protection, comme les lunettes, indispensables dès que l'on perce, coupe ou ponce.\n\nLes outils sans fil fonctionnent sur batterie : pensez à la charger complètement avant la première utilisation.",
+      "faq": [
+        { "q": "Quels outils avoir chez soi pour les réparations courantes ?", "a": "Un jeu de tournevis, une pince, un marteau, un mètre ruban, une perceuse et un ruban adhésif de réparation couvrent la plupart des besoins. Une caisse à outils complète les réunit d'un coup." },
+        { "q": "Outil sans fil ou outil sur secteur ?", "a": "Le sans-fil se déplace partout, sans rallonge : idéal pour le jardin, la voiture ou les petits travaux. Le secteur garde sa puissance sans limite de durée, pour les gros chantiers." },
+        { "q": "À quoi sert une bande antidérapante ?", "a": "Collée sur les marches, une rampe ou le sol d'une douche, elle évite de glisser. Elle se pose sur une surface propre et sèche, sans outil." }
+      ]
+    },
+    "alimentation": {
+      "description": "Fruits secs, miel, granola, sirops artisanaux, vinaigre de cidre et produits naturels, livrés partout en Tunisie.",
+      "intro": "Notre rayon Alimentation met en avant des produits naturels et des spécialités : fruits secs (amandes, noix, noisettes, noix de cajou, pistaches), miel de montagne en coffret, granola, sirop d'orgeat artisanal et vinaigre de cidre naturel.\n\nOn y trouve aussi quelques produits naturels pour le soin, comme le savon noir à la lavande ou à l'eucalyptus.\n\nLes prix démarrent à quelques dinars ; les fruits secs sont souvent vendus au kilo, ce qui revient moins cher qu'en petits sachets.",
+      "faq": [
+        { "q": "Comment conserver les fruits secs plus longtemps ?", "a": "Dans un bocal hermétique, au frais et à l'abri de la lumière. Au réfrigérateur, noix et amandes gardent leur goût plusieurs mois sans rancir." },
+        { "q": "Comment utiliser le sirop d'orgeat ?", "a": "Dilué dans de l'eau très fraîche, c'est la boisson d'été traditionnelle. Il parfume aussi les desserts, les salades de fruits et les crèmes." },
+        { "q": "À quoi sert le vinaigre de cidre ?", "a": "En cuisine, il assaisonne les salades et les marinades. Beaucoup le boivent aussi dilué dans un grand verre d'eau, jamais pur, car il est acide." }
+      ]
+    },
+    "accessoires-telephone": {
+      "description": "Supports à ventouse ou magnétiques, adaptateurs USB-C, manettes de jeu mobile, coques et chargeurs pour votre smartphone.",
+      "intro": "Cette catégorie se concentre sur les accessoires qui rendent le smartphone plus pratique : supports à ventouse, magnétiques ou pour le cou, mini-supports de bureau, adaptateurs USB-C à charge rapide, manettes de jeu pour mobile, coques et chargeurs.\n\nLes supports en silicone à ventouse se collent au dos du téléphone ou sur une surface lisse : pratiques pour filmer, regarder une vidéo ou suivre une recette en cuisine.\n\nPour les câbles, batteries externes et écouteurs, la catégorie Téléphones et tablettes en propose davantage.",
+      "faq": [
+        { "q": "Comment fonctionne un support de téléphone à ventouse ?", "a": "Les petites ventouses en silicone adhèrent à une surface lisse comme le carrelage, un miroir ou une vitre. Elles se nettoient à l'eau pour retrouver leur adhérence." },
+        { "q": "Une manette de jeu fonctionne-t-elle avec tous les téléphones ?", "a": "La plupart se connectent en Bluetooth et fonctionnent avec Android ; la compatibilité iPhone et les jeux pris en charge sont précisés sur la fiche du produit." },
+        { "q": "À quoi sert un adaptateur USB-C à coupure automatique ?", "a": "Il arrête la charge quand la batterie est pleine. Cela évite de laisser le téléphone chauffer toute la nuit sur le chargeur." }
+      ]
+    },
+    "petits-appareils": {
+      "description": "Mixeurs, hachoirs, robots, appareils à croque-monsieur, sèche-cheveux, lisseurs et tondeuses, livrés partout en Tunisie.",
+      "intro": "Les petits appareils regroupent l'électroménager de cuisine et de beauté : mixeurs plongeants, hachoirs à viande, robots de cuisine, appareils à croque-monsieur, presse-agrumes, ainsi que sèche-cheveux, lisseurs, brosses chauffantes, tondeuses multifonctions et miroirs de maquillage lumineux.\n\nLa puissance en watts, indiquée dans la fiche, donne une bonne idée des performances : un mixeur de 600 W suffit pour les soupes et les sauces, un hachoir doit être plus puissant pour la viande.\n\nLa plupart des appareils coûtent autour de 100 dinars.",
+      "faq": [
+        { "q": "Mixeur plongeant ou robot de cuisine : que choisir ?", "a": "Le mixeur plongeant mixe soupes et sauces directement dans la casserole et se range dans un tiroir. Le robot hache, pétrit et râpe de grandes quantités : il convient aux familles nombreuses." },
+        { "q": "Comment protéger ses cheveux quand on utilise un lisseur ?", "a": "Lissez sur cheveux secs, appliquez un spray thermoprotecteur et baissez la température pour les cheveux fins ; gardez les réglages élevés pour les cheveux épais." },
+        { "q": "Comment nettoyer un hachoir à viande électrique ?", "a": "Démontez la vis, la grille et le couteau, lavez-les à l'eau chaude savonneuse juste après usage, puis séchez-les bien pour éviter la rouille. Le moteur s'essuie avec un chiffon humide." }
+      ]
+    },
+    "eclairage-exterieur": {
+      "description": "Lampes solaires, projecteurs LED, guirlandes étanches, lanternes, lampes torches et baladeuses rechargeables, livrés en Tunisie.",
+      "intro": "Éclairage extérieur rassemble toutes les lumières pour le jardin, la terrasse, le garage et les sorties : lampes solaires murales ou à planter, projecteurs LED, lampes à détecteur de mouvement, guirlandes lumineuses étanches, lanternes de camping, lampes torches et baladeuses de travail rechargeables.\n\nLes modèles solaires n'ont besoin ni de câble ni de facture d'électricité ; les modèles rechargeables se branchent en USB.\n\nLe nombre de LED et la puissance indiqués dans la fiche aident à choisir : quelques LED pour une décoration, plus de 100 LED pour éclairer une cour.",
+      "faq": [
+        { "q": "Combien de temps éclaire une lampe solaire la nuit ?", "a": "Après une journée bien ensoleillée, la plupart éclairent plusieurs heures. En hiver ou par temps couvert, la durée diminue : placez le panneau plein sud, sans ombre." },
+        { "q": "Où installer une lampe à détecteur de mouvement ?", "a": "Au-dessus d'une porte d'entrée, d'un garage, d'un escalier extérieur ou d'une allée : elle s'allume seulement au passage, ce qui économise la batterie." },
+        { "q": "Une guirlande lumineuse peut-elle rester dehors sous la pluie ?", "a": "Oui si elle est indiquée étanche sur la fiche. Gardez tout de même le boîtier ou la prise à l'abri de l'eau." }
+      ]
+    },
+    "equipement-sportif": {
+      "description": "Matériel de fitness, pistolets de massage, genouillères, attelles, trottinettes électriques et accessoires pour bouger au quotidien.",
+      "intro": "Équipement sportif réunit le matériel pour bouger, récupérer et se protéger : planches d'exercice abdominal, pistolets de massage, masseurs de genou, genouillères et manchons de compression, chevillères, attelles de poignet, orthèses pour orteils, cannes de marche pliables et trottinettes électriques.\n\nCes produits accompagnent aussi bien les sportifs que les personnes qui veulent soulager une articulation au quotidien.\n\nEn cas de douleur qui dure, demandez conseil à un médecin ou à un kinésithérapeute avant de choisir une attelle ou une orthèse.",
+      "faq": [
+        { "q": "À quoi sert un pistolet de massage ?", "a": "Il détend les muscles après l'effort grâce à des percussions rapides. On le passe quelques minutes sur chaque groupe musculaire, en évitant les os et les articulations." },
+        { "q": "Genouillère de compression ou genouillère avec sangles ?", "a": "La compression soutient légèrement et réchauffe l'articulation pendant le sport. Les modèles à sangles maintiennent davantage un genou fragile." },
+        { "q": "Comment commencer le renforcement abdominal à la maison ?", "a": "Quelques minutes par jour suffisent pour débuter : gainage, relevés de buste et exercices sur planche. Augmentez la durée petit à petit, sans forcer sur le dos." }
+      ]
+    }
+  }
+}

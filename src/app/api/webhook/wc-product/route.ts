@@ -1,3 +1,4 @@
+import { slugAffiche } from '@/lib/textes-produits';
 import { NextRequest, NextResponse } from 'next/server';
 import crypto from 'crypto';
 import { submitToIndexNow, productUrl } from '@/lib/indexnow';
@@ -44,7 +45,7 @@ export async function POST(req: NextRequest) {
     // le slug — dans ce cas on ne peut pas construire l'URL, on ignore.
     if (!slug) return NextResponse.json({ ok: true, skipped: true });
 
-    await submitToIndexNow(productUrl(slug));
+    await submitToIndexNow(productUrl(slugAffiche(product.id as number, slug)));
 
     return NextResponse.json({ ok: true });
   } catch (err) {

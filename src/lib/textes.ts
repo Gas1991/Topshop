@@ -82,3 +82,18 @@ export function marqueDepuisTexte(texte: string): string {
   // "Sokany SK-DD-1805" -> "Sokany" : une reference de modele n'est pas une marque
   return (mots.length > 1 && mots.slice(1).some(w => /\d/.test(w)) ? mots[0] : mots.slice(0, 3).join(' '));
 }
+
+/** Sigles laisses en majuscules quand un nom TOUT EN MAJUSCULES est remis en minuscules. */
+const SIGLES = new Set(['GSM', 'USB', 'LED', 'TV', 'HD', 'HP', 'PC', 'WIFI', 'UV', 'IP', 'DVD', 'CD', 'SD', 'GPS', 'LCD', 'ABS', 'PVC', 'XL', 'XXL', 'XS', 'RGB', 'HDMI', 'TNT', 'AC', 'DC', 'PSG', 'BMW', 'VTT', 'PS4', 'PS5', 'MDF', 'LG']);
+
+/** Nom ecrit TOUT EN MAJUSCULES -> "Nom en minuscules" (les references comme XG-500 et les sigles restent). */
+export function casseNom(nom: string): string {
+  const lettres = nom.match(/\p{L}/gu) || [];
+  const majuscules = lettres.filter(c => c !== c.toLowerCase()).length;
+  if (lettres.length < 8 || majuscules / lettres.length < 0.8) return nom;
+  const s = nom.split(/(\s+)/).map(m => {
+    const nu = m.replace(/[^\p{L}\d]/gu, '');
+    return /\d/.test(m) || SIGLES.has(nu) ? m : m.toLowerCase();
+  }).join('');
+  return s.charAt(0).toUpperCase() + s.slice(1);
+}

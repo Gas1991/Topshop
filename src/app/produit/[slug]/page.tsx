@@ -2,9 +2,10 @@ import { api, getProductImage, getBrand } from '@/lib/woocommerce';
 import { notFound, permanentRedirect } from 'next/navigation';
 import ProductPageClient from '@/components/ProductPageClient';
 import JsonLd from '@/components/JsonLd';
-import { SITE_URL, stripHtml, breadcrumbLd } from '@/lib/seo';
+import { SITE_URL, stripHtml, breadcrumbLd, titrePage } from '@/lib/seo';
 import { marqueDepuisTexte } from '@/lib/textes';
 import redirections from '@/data/redirections-produits.json';
+import { slugNouveau } from '@/lib/textes-produits';
 
 export const revalidate = 60;
 
@@ -14,7 +15,14 @@ const RENVOIS: Record<string, string> = redirections.produits;
 function renvoi(slug: string): string | undefined {
   let decode = slug;
   try { decode = decodeURIComponent(slug); } catch {}
-  return RENVOIS[slug] ?? RENVOIS[encodeURIComponent(decode).toLowerCase()] ?? RENVOIS[decode];
+  const cible = RENVOIS[slug] ?? RENVOIS[encodeURIComponent(decode).toLowerCase()] ?? RENVOIS[decode];
+  return cible ? slugNouveau(cible) : undefined;
+}
+
+/** Meme adresse, quelle que soit l'ecriture (encodee ou non, majuscules). */
+function memeAdresse(a: string, b: string): boolean {
+  const d = (s: string) => { try { return decodeURIComponent(s).toLowerCase(); } catch { return s.toLowerCase(); } };
+  return d(a) === d(b);
 }
 
 /** Livraison 10 TND partout en Tunisie, 1 a 5 jours (voir /livraison). */
@@ -45,9 +53,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const product = await api.products.bySlug(slug).catch(() => null);
   if (!product) return {};
   const image = getProductImage(product);
-  const canonical = `${SITE_URL}/produit/${slug}`;
+  const canonical = `${SITE_URL}/produit/${product.slug}`;
   return {
-    title: `${product.name} — shop.toprix.tn`,
+    title: titrePage(product.name),
     description: stripHtml(product.short_description || product.description, 160)
       || `Achetez ${product.name} en Tunisie. Paiement à la livraison.`,
     alternates: { canonical },
@@ -68,6 +76,8 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
     if (cible) permanentRedirect(`/produit/${cible}`);
     notFound();
   }
+  // ancienne adresse d'un produit renomme (textes-produits) -> nouvelle adresse
+  if (!memeAdresse(slug, product.slug)) permanentRedirect(`/produit/${product.slug}`);
 
   const category = product.categories[0];
   const similar = category
