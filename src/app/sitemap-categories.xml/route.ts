@@ -37,7 +37,7 @@ async function fetchAllCategories(): Promise<WCCategory[]> {
 }
 
 export async function GET() {
-  const BAD = ['non-clause', 'other-categories', 'uncategorized', 'autre'];
+  const BAD = ['non-classe', 'other-categories', 'uncategorized', 'autre'];
   const categories = await fetchAllCategories().catch(() => []);
   const clean = categories.filter(c => !BAD.some(b => c.slug.startsWith(b)));
 

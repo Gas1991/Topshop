@@ -4,6 +4,7 @@
  */
 
 import { categorieFr, CATEGORIES_EN_DERNIER } from './categories';
+import { decodeEntities } from './seo';
 
 const WC_URL    = process.env.NEXT_PUBLIC_WC_URL    || 'https://shop.toprix.tn';
 const WC_KEY    = process.env.WC_CONSUMER_KEY        || '';
@@ -79,15 +80,20 @@ export interface WCCategory {
   icon?: string;
 }
 
-/** Remplace les noms de categories (arabe) par leur nom francais, dans les produits comme dans les categories. */
+/** Remplace les noms de categories (arabe) par leur nom francais, dans les produits comme dans les categories.
+ * Decode aussi les entites HTML des noms ("Coeur &amp; Coeur" -> "Coeur & Coeur"). */
 function franciser<T>(data: T): T {
   if (!Array.isArray(data)) return data;
   return data.map(item => {
     if (item && Array.isArray(item.categories)) {
-      return { ...item, categories: item.categories.map((c: { name: string }) => ({ ...c, name: categorieFr(c.name).name })) };
+      return {
+        ...item,
+        ...(typeof item.name === 'string' ? { name: decodeEntities(item.name) } : {}),
+        categories: item.categories.map((c: { name: string }) => ({ ...c, name: categorieFr(decodeEntities(c.name)).name })),
+      };
     }
     if (item && typeof item.count === 'number' && 'parent' in item) {
-      return { ...item, ...categorieFr(item.name) };
+      return { ...item, ...categorieFr(decodeEntities(item.name)) };
     }
     return item;
   }) as T;

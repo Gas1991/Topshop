@@ -2,12 +2,18 @@ export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://shop.toprix
 
 const ENTITES: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
 
+/** Decode les entites HTML (&amp;, &#8211;, &#x27;...) que WooCommerce laisse dans les noms.
+ * Sans ca, React les reechappe et la page affiche "&amp;amp;". */
+export function decodeEntities(text: string | undefined): string {
+  return (text || '')
+    .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
+    .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
+    .replace(/&([a-z]+);/gi, (m, n) => ENTITES[n.toLowerCase()] ?? m);
+}
+
 /** HTML WooCommerce -> texte simple (descriptions des balises meta et des donnees structurees). */
 export function stripHtml(html: string | undefined, max = 500): string {
-  return (html || '')
-    .replace(/<[^>]*>/g, ' ')
-    .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
-    .replace(/&([a-z]+);/gi, (m, n) => ENTITES[n.toLowerCase()] ?? m)
+  return decodeEntities((html || '').replace(/<[^>]*>/g, ' '))
     .replace(/\s+/g, ' ')
     .trim()
     .slice(0, max);

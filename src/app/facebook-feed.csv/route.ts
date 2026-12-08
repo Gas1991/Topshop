@@ -98,7 +98,7 @@ function toRow(p: WCProduct): string[] | null {
 
   return [
     p.sku,
-    p.name.slice(0, TITLE_MAX),
+    stripHtml(p.name).slice(0, TITLE_MAX),
     description.slice(0, DESCRIPTION_MAX),
     p.stock_status === 'instock' ? 'in stock' : 'out of stock',
     'new',
