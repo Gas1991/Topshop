@@ -16,6 +16,31 @@ const SITE = process.env.NEXT_PUBLIC_SITE_URL || 'https://shop.toprix.tn';
 const FROM = process.env.SMTP_FROM || 'shop.toprix.tn <toprix@oven-cleaner.serv00.net>';
 const YEAR = new Date().getFullYear();
 
+/* ── Securite : tout ce qui vient du navigateur est du texte, jamais du HTML ── */
+const ESC: Record<string, string> = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+/** Echappe une valeur avant de l'inserer dans le HTML de l'email. */
+function esc(v: unknown): string {
+  return String(v ?? '').replace(/[&<>"']/g, c => ESC[c]);
+}
+/** Montant ou quantite : un nombre, sinon 0. */
+function num(v: unknown): number {
+  const n = Number(v);
+  return Number.isFinite(n) ? n : 0;
+}
+/** Texte sur une ligne pour le sujet de l'email. */
+function ligne(v: unknown, max = 120): string {
+  return String(v ?? '').replace(/[\r\n]+/g, ' ').slice(0, max);
+}
+const EMAIL_RX = /^[^\s@<>"',;]+@[^\s@<>"',;]+\.[^\s@<>"',;]+$/;
+function emailOk(v: unknown): v is string {
+  return typeof v === 'string' && v.length <= 200 && EMAIL_RX.test(v);
+}
+/** Seul le lien fabrique par le site (src/lib/auth.tsx) est accepte : pas de lien vers un autre site. */
+const RESET_PREFIX = `${SITE}/account/reset-password?token=`;
+function resetLinkOk(v: unknown): v is string {
+  return typeof v === 'string' && v.startsWith(RESET_PREFIX) && /^[0-9a-f]{48}$/.test(v.slice(RESET_PREFIX.length));
+}
+
 /* ── Shared layout wrappers ─────────────────────────────────────── */
 function wrap(content: string) {
   return `<!DOCTYPE html><html lang="fr">
@@ -66,35 +91,36 @@ interface OrderConfirmPayload {
 }
 
 function htmlOrderConfirmation(p: OrderConfirmPayload): string {
-  const rows = p.items.map(i => `
+  const items = Array.isArray(p.items) ? p.items.slice(0, 50) : [];
+  const rows = items.map(i => `
     <tr>
-      <td style="padding:10px 16px;border-bottom:1px solid #f3f3f3;font-size:14px;color:#111;">${i.name} <span style="color:#888;">× ${i.qty}</span></td>
-      <td style="padding:10px 16px;border-bottom:1px solid #f3f3f3;font-size:14px;font-weight:700;text-align:right;">${(i.price * i.qty).toFixed(3)} TND</td>
+      <td style="padding:10px 16px;border-bottom:1px solid #f3f3f3;font-size:14px;color:#111;">${esc(i.name)} <span style="color:#888;">× ${num(i.qty)}</span></td>
+      <td style="padding:10px 16px;border-bottom:1px solid #f3f3f3;font-size:14px;font-weight:700;text-align:right;">${(num(i.price) * num(i.qty)).toFixed(3)} TND</td>
     </tr>`).join('');
 
   return wrap(`
     <h1 style="font-size:22px;font-weight:900;color:#111;margin:0 0 8px;">✅ Commande confirmée !</h1>
-    <p style="font-size:15px;color:#555;margin:0 0 24px;">Bonjour <strong>${p.prenom}</strong>, merci pour votre commande.</p>
+    <p style="font-size:15px;color:#555;margin:0 0 24px;">Bonjour <strong>${esc(p.prenom)}</strong>, merci pour votre commande.</p>
 
     <div style="background:#FFFCEF;border:2px solid #FFB800;border-radius:10px;padding:14px 20px;margin-bottom:24px;text-align:center;">
       <div style="font-size:11px;color:#888;font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;">Numéro de commande</div>
-      <div style="font-size:22px;font-weight:900;color:#111;">#${p.orderId}</div>
+      <div style="font-size:22px;font-weight:900;color:#111;">#${esc(p.orderId)}</div>
     </div>
 
     <div style="font-size:12px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px;">Articles</div>
     <table width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #ececec;border-radius:10px;overflow:hidden;margin-bottom:18px;">${rows}</table>
 
     <table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:20px;">
-      <tr><td style="padding:4px 0;font-size:13px;color:#666;">Sous-total</td><td style="padding:4px 0;font-size:13px;color:#666;text-align:right;">${p.subtotal.toFixed(3)} TND</td></tr>
-      <tr><td style="padding:4px 0;font-size:13px;color:#666;">Livraison</td><td style="padding:4px 0;font-size:13px;color:#666;text-align:right;">${p.delivery.toFixed(3)} TND</td></tr>
-      ${p.discount > 0 ? `<tr><td style="padding:4px 0;font-size:13px;color:#16a34a;font-weight:700;">Réduction</td><td style="padding:4px 0;font-size:13px;color:#16a34a;font-weight:700;text-align:right;">-${p.discount.toFixed(3)} TND</td></tr>` : ''}
+      <tr><td style="padding:4px 0;font-size:13px;color:#666;">Sous-total</td><td style="padding:4px 0;font-size:13px;color:#666;text-align:right;">${num(p.subtotal).toFixed(3)} TND</td></tr>
+      <tr><td style="padding:4px 0;font-size:13px;color:#666;">Livraison</td><td style="padding:4px 0;font-size:13px;color:#666;text-align:right;">${num(p.delivery).toFixed(3)} TND</td></tr>
+      ${num(p.discount) > 0 ? `<tr><td style="padding:4px 0;font-size:13px;color:#16a34a;font-weight:700;">Réduction</td><td style="padding:4px 0;font-size:13px;color:#16a34a;font-weight:700;text-align:right;">-${num(p.discount).toFixed(3)} TND</td></tr>` : ''}
       <tr><td colspan="2" style="border-top:2px solid #ececec;padding-top:8px;"></td></tr>
-      <tr><td style="font-size:16px;font-weight:900;color:#111;">TOTAL</td><td style="font-size:16px;font-weight:900;color:#111;text-align:right;">${p.total.toFixed(3)} TND</td></tr>
+      <tr><td style="font-size:16px;font-weight:900;color:#111;">TOTAL</td><td style="font-size:16px;font-weight:900;color:#111;text-align:right;">${num(p.total).toFixed(3)} TND</td></tr>
     </table>
 
     <div style="background:#F8F9FA;border-radius:10px;padding:14px 16px;margin-bottom:20px;">
       <div style="font-size:11px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px;">📍 Adresse de livraison</div>
-      <div style="font-size:14px;color:#111;line-height:1.7;"><strong>${p.prenom} ${p.nom}</strong><br>${p.rue}<br>${[p.localite, p.delegation, p.governorat].filter(Boolean).join(', ')}<br>📞 +216 ${p.tel}</div>
+      <div style="font-size:14px;color:#111;line-height:1.7;"><strong>${esc(p.prenom)} ${esc(p.nom)}</strong><br>${esc(p.rue)}<br>${[p.localite, p.delegation, p.governorat].filter(Boolean).map(esc).join(', ')}<br>📞 +216 ${esc(p.tel)}</div>
     </div>
     <p style="font-size:13px;color:#666;margin:0 0 4px;">💵 <strong>Paiement à la livraison</strong> — Délai estimé : <strong>48–72h</strong></p>
     <p style="font-size:13px;color:#666;margin:0 0 20px;">Notre équipe vous contactera dans les <strong>24h</strong> pour confirmer.</p>
@@ -119,14 +145,15 @@ interface OrderStatusPayload {
 }
 
 function htmlOrderStatus(p: OrderStatusPayload): string {
-  const s = WC_STATUS[p.wcStatus] ?? { label: p.wcStatus, message: `Statut : ${p.wcStatus}`, color: '#555', icon: '📬' };
+  const s = (Object.hasOwn(WC_STATUS, p.wcStatus) ? WC_STATUS[p.wcStatus] : null)
+    ?? { label: esc(p.wcStatus), message: `Statut : ${esc(p.wcStatus)}`, color: '#555', icon: '📬' };
   return wrap(`
     <h1 style="font-size:20px;font-weight:900;color:#111;margin:0 0 8px;">${s.icon} Mise à jour de commande</h1>
-    <p style="font-size:15px;color:#555;margin:0 0 24px;">Bonjour <strong>${p.prenom}</strong>,</p>
+    <p style="font-size:15px;color:#555;margin:0 0 24px;">Bonjour <strong>${esc(p.prenom)}</strong>,</p>
 
     <div style="background:#FFFCEF;border:2px solid #FFB800;border-radius:10px;padding:14px 20px;margin-bottom:20px;text-align:center;">
       <div style="font-size:11px;color:#888;font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;">Commande</div>
-      <div style="font-size:20px;font-weight:900;color:#111;">#${p.orderId}</div>
+      <div style="font-size:20px;font-weight:900;color:#111;">#${esc(p.orderId)}</div>
     </div>
 
     <div style="background:${s.color}18;border:1.5px solid ${s.color}40;border-radius:10px;padding:16px 18px;margin-bottom:20px;">
@@ -147,7 +174,7 @@ interface WelcomePayload {
 function htmlWelcome(p: WelcomePayload): string {
   return wrap(`
     <h1 style="font-size:22px;font-weight:900;color:#111;margin:0 0 8px;">🎉 Bienvenue sur shop.toprix.tn !</h1>
-    <p style="font-size:15px;color:#555;margin:0 0 20px;">Bonjour <strong>${p.firstName} ${p.lastName}</strong>,<br>Votre compte a été créé avec succès.</p>
+    <p style="font-size:15px;color:#555;margin:0 0 20px;">Bonjour <strong>${esc(p.firstName)} ${esc(p.lastName)}</strong>,<br>Votre compte a été créé avec succès.</p>
 
     <div style="background:#F8F9FA;border-radius:12px;padding:20px;margin-bottom:20px;">
       <div style="font-size:14px;font-weight:700;color:#111;margin-bottom:12px;">Avec votre compte vous pouvez :</div>
@@ -175,21 +202,21 @@ function htmlContact(p: ContactPayload): string {
     <table width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #ececec;border-radius:10px;overflow:hidden;margin-bottom:20px;">
       <tr style="background:#F8F9FA;">
         <td style="padding:10px 16px;font-size:12px;font-weight:700;color:#888;width:100px;">Nom</td>
-        <td style="padding:10px 16px;font-size:14px;color:#111;font-weight:600;">${p.name}</td>
+        <td style="padding:10px 16px;font-size:14px;color:#111;font-weight:600;">${esc(p.name)}</td>
       </tr>
       <tr>
         <td style="padding:10px 16px;font-size:12px;font-weight:700;color:#888;border-top:1px solid #f3f3f3;">Email</td>
-        <td style="padding:10px 16px;font-size:14px;color:#111;border-top:1px solid #f3f3f3;"><a href="mailto:${p.email}" style="color:#FFB800;">${p.email}</a></td>
+        <td style="padding:10px 16px;font-size:14px;color:#111;border-top:1px solid #f3f3f3;"><a href="mailto:${esc(p.email)}" style="color:#FFB800;">${esc(p.email)}</a></td>
       </tr>
       <tr style="background:#F8F9FA;">
         <td style="padding:10px 16px;font-size:12px;font-weight:700;color:#888;border-top:1px solid #f3f3f3;">Sujet</td>
-        <td style="padding:10px 16px;font-size:14px;color:#111;font-weight:600;border-top:1px solid #f3f3f3;">${p.subject}</td>
+        <td style="padding:10px 16px;font-size:14px;color:#111;font-weight:600;border-top:1px solid #f3f3f3;">${esc(p.subject)}</td>
       </tr>
     </table>
 
     <div style="font-size:12px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px;">Message</div>
-    <div style="background:#FFFCEF;border:1.5px solid #FFB800;border-radius:10px;padding:16px 18px;font-size:14px;color:#111;line-height:1.7;white-space:pre-wrap;">${p.message}</div>
-    ${btn(`mailto:${p.email}`, `Répondre à ${p.name} →`)}
+    <div style="background:#FFFCEF;border:1.5px solid #FFB800;border-radius:10px;padding:16px 18px;font-size:14px;color:#111;line-height:1.7;white-space:pre-wrap;">${esc(String(p.message ?? '').slice(0, 5000))}</div>
+    ${btn(`mailto:${esc(p.email)}`, `Répondre à ${esc(p.name)} →`)}
   `);
 }
 
@@ -202,14 +229,14 @@ interface PasswordResetPayload {
 function htmlPasswordReset(p: PasswordResetPayload): string {
   return wrap(`
     <h1 style="font-size:22px;font-weight:900;color:#111;margin:0 0 8px;">🔒 Réinitialisation du mot de passe</h1>
-    <p style="font-size:15px;color:#555;margin:0 0 20px;">Bonjour <strong>${p.firstName}</strong>,<br>Vous avez demandé à réinitialiser votre mot de passe.</p>
+    <p style="font-size:15px;color:#555;margin:0 0 20px;">Bonjour <strong>${esc(p.firstName)}</strong>,<br>Vous avez demandé à réinitialiser votre mot de passe.</p>
 
     <div style="background:#FFFCEF;border:2px solid #FFB800;border-radius:10px;padding:16px 18px;margin-bottom:20px;">
       <p style="font-size:13px;color:#555;margin:0 0 8px;">Cliquez sur le bouton ci-dessous pour définir un nouveau mot de passe. Ce lien est valable <strong>30 minutes</strong>.</p>
       <p style="font-size:12px;color:#aaa;margin:0;">Si vous n'avez pas fait cette demande, ignorez cet email.</p>
     </div>
-    ${btn(p.resetLink, 'Réinitialiser mon mot de passe →')}
-    <p style="font-size:11px;color:#aaa;text-align:center;margin-top:16px;">Ou copiez ce lien : <span style="word-break:break-all;">${p.resetLink}</span></p>
+    ${btn(esc(p.resetLink), 'Réinitialiser mon mot de passe →')}
+    <p style="font-size:11px;color:#aaa;text-align:center;margin-top:16px;">Ou copiez ce lien : <span style="word-break:break-all;">${esc(p.resetLink)}</span></p>
   `);
 }
 
@@ -232,30 +259,39 @@ export async function POST(req: NextRequest) {
     const body: Payload = await req.json();
     const type = body.type ?? 'order_confirmation';
 
+    // Adresses mal formees refusees (destinataire, ou expediteur du formulaire de contact)
+    const adresse = type === 'contact' ? (body as ContactPayload).email : (body as { to?: unknown }).to;
+    if (!emailOk(adresse)) {
+      return NextResponse.json({ error: 'Invalid email' }, { status: 400 });
+    }
+
     let subject = '';
     let html = '';
 
     if (type === 'order_confirmation') {
       const p = body as OrderConfirmPayload;
-      subject = `✅ Commande #${p.orderId} confirmée — shop.toprix.tn`;
+      subject = `✅ Commande #${ligne(p.orderId, 30)} confirmée — shop.toprix.tn`;
       html    = htmlOrderConfirmation(p);
     } else if (type === 'order_status') {
       const p = body as OrderStatusPayload;
-      const s = WC_STATUS[p.wcStatus];
-      subject = `📦 Commande #${p.orderId} — ${s?.label ?? p.wcStatus}`;
+      const s = Object.hasOwn(WC_STATUS, p.wcStatus) ? WC_STATUS[p.wcStatus] : null;
+      subject = `📦 Commande #${ligne(p.orderId, 30)} — ${s?.label ?? ligne(p.wcStatus, 30)}`;
       html    = htmlOrderStatus(p);
     } else if (type === 'welcome') {
       const p = body as WelcomePayload;
-      subject = `🎉 Bienvenue sur shop.toprix.tn, ${p.firstName} !`;
+      subject = `🎉 Bienvenue sur shop.toprix.tn, ${ligne(p.firstName, 40)} !`;
       html    = htmlWelcome(p);
     } else if (type === 'password_reset') {
       const p = body as PasswordResetPayload;
+      if (!resetLinkOk(p.resetLink)) {
+        return NextResponse.json({ error: 'Invalid reset link' }, { status: 400 });
+      }
       subject = '🔒 Réinitialisation de votre mot de passe — shop.toprix.tn';
       html    = htmlPasswordReset(p);
     } else if (type === 'contact') {
       const p = body as ContactPayload;
       const ADMIN = process.env.SMTP_USER || '';
-      subject = `📩 [Contact] ${p.subject} — ${p.name}`;
+      subject = `📩 [Contact] ${ligne(p.subject, 80)} — ${ligne(p.name, 60)}`;
       html    = htmlContact(p);
       await transporter.sendMail({ from: FROM, to: ADMIN, replyTo: p.email, subject, html });
       return NextResponse.json({ ok: true });
