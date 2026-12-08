@@ -3,7 +3,7 @@
  * Docs: https://woocommerce.github.io/woocommerce-rest-api-docs/
  */
 
-import { categorieFr, CATEGORIES_EN_DERNIER } from './categories';
+import { categorieFr, slugFr, CATEGORIES_EN_DERNIER } from './categories';
 import { decodeEntities } from './seo';
 import { nettoyerDescription } from './textes';
 
@@ -28,13 +28,13 @@ export interface PagedResult<T> {
   totalPages: number;
 }
 
-async function wcFetchPaged<T>(endpoint: string, params: Record<string, string | number> = {}): Promise<PagedResult<T>> {
+async function wcFetchPaged<T>(endpoint: string, params: Record<string, string | number> = {}, revalidate = 60): Promise<PagedResult<T>> {
   const url = new URL(`${WC_URL}/wp-json/wc/v3/${endpoint}`);
   url.searchParams.set('consumer_key', WC_KEY);
   url.searchParams.set('consumer_secret', WC_SECRET);
   Object.entries(params).forEach(([k, v]) => url.searchParams.set(k, String(v)));
 
-  const res = await fetch(url.toString(), { next: { revalidate: 60 } });
+  const res = await fetch(url.toString(), { next: { revalidate } });
   if (!res.ok) throw new Error(`WC API error: ${res.status} ${endpoint}`);
 
   const total      = parseInt(res.headers.get('X-WP-Total')      || '0', 10);
@@ -63,7 +63,7 @@ export interface WCProduct {
   average_rating: string;
   rating_count: number;
   images: WCImage[];
-  categories: { id: number; name: string; slug: string }[];
+  categories: { id: number; name: string; slug: string; wcSlug?: string }[];
   tags: { id: number; name: string; slug: string }[];
   stock_status: string;
   short_description: string;
@@ -74,11 +74,25 @@ export interface WCProduct {
 export interface WCCategory {
   id: number;
   name: string;
+  /** Adresse francaise utilisee par le site (/categorie/<slug>). */
   slug: string;
+  /** Adresse WooCommerce d'origine (souvent en arabe). */
+  wcSlug?: string;
+  /** Toutes les categories WooCommerce reunies sous ce nom francais. */
+  ids?: number[];
   count: number;
   image: WCImage | null;
   parent: number;
   icon?: string;
+}
+
+/** Categorie trouvee par son adresse ; `ancienne` = adresse WooCommerce d'origine (a renvoyer vers la francaise). */
+export type CategorieTrouvee = WCCategory & { ids: number[]; ancienne: boolean };
+
+const PAS_AFFICHEES = ['non-classe', 'uncategorized'];
+
+function decoder(slug: string): string {
+  try { return decodeURIComponent(slug); } catch { return slug; }
 }
 
 /** Remplace les noms de categories (arabe) par leur nom francais, dans les produits comme dans les categories.
@@ -92,11 +106,17 @@ function franciser<T>(data: T): T {
         ...(typeof item.name === 'string' ? { name: decodeEntities(item.name) } : {}),
         ...(typeof item.description === 'string' ? { description: nettoyerDescription(item.description) } : {}),
         ...(typeof item.short_description === 'string' ? { short_description: nettoyerDescription(item.short_description) } : {}),
-        categories: item.categories.map((c: { name: string }) => ({ ...c, name: categorieFr(decodeEntities(c.name)).name })),
+        categories: item.categories.map((c: { name: string; slug: string }) => ({
+          ...c,
+          name: categorieFr(decodeEntities(c.name)).name,
+          wcSlug: c.slug,
+          slug: slugFr(decodeEntities(c.name)) || c.slug,
+        })),
       };
     }
     if (item && typeof item.count === 'number' && 'parent' in item) {
-      return { ...item, ...categorieFr(decodeEntities(item.name)) };
+      const nom = decodeEntities(item.name);
+      return { ...item, ...categorieFr(nom), wcSlug: item.slug, slug: slugFr(nom) || item.slug };
     }
     return item;
   }) as T;
@@ -151,30 +171,50 @@ export const api = {
     onSalePaged: (page = 1) =>
       wcFetchPaged<WCProduct[]>('products', { on_sale: 1, orderby: 'date', order: 'desc', per_page: PER_PAGE, page, status: 'publish' }),
 
-    byCategoryPaged: (categoryId: number, page = 1) =>
-      wcFetchPaged<WCProduct[]>('products', { category: categoryId, per_page: PER_PAGE, page, status: 'publish', orderby: 'popularity', order: 'desc' }),
+    /** Une categorie ou plusieurs (categories fusionnees sous le meme nom francais). */
+    byCategoryPaged: (categoryId: number | number[], page = 1) =>
+      wcFetchPaged<WCProduct[]>('products', { category: [categoryId].flat().join(','), per_page: PER_PAGE, page, status: 'publish', orderby: 'popularity', order: 'desc' }),
 
     searchPaged: (query: string, page = 1) =>
       wcFetchPaged<WCProduct[]>('products', { search: query, per_page: PER_PAGE, page, status: 'publish' }),
   },
 
   categories: {
-    /** Les plus grandes categories ; les fourre-tout passent a la fin, les doublons et "Non classe" sont ecartes. */
-    top: async (limit = 10) => {
-      const cats = await wcFetch<WCCategory[]>('products/categories', {
-        hide_empty: 1, per_page: Math.min(100, limit + 10), orderby: 'count', order: 'desc',
-      }, 3600);
-      const vues = new Set<string>();
-      const propres = cats.filter(c => {
-        if (c.slug === 'non-classe' || c.slug === 'uncategorized' || vues.has(c.name)) return false;
-        vues.add(c.name);
-        return c.count > 0;
-      });
-      const rang = (c: WCCategory) => (CATEGORIES_EN_DERNIER.includes(c.name) ? 1 : 0);
-      return propres.sort((a, b) => rang(a) - rang(b)).slice(0, limit);
+    /** Toutes les categories non vides, fusionnees par nom francais (une entree par adresse francaise). */
+    all: async (): Promise<(WCCategory & { ids: number[]; wcSlugs: string[] })[]> => {
+      const brutes: WCCategory[] = [];
+      for (let page = 1; page <= 20; page++) {
+        const lot = await wcFetchPaged<WCCategory[]>('products/categories', { hide_empty: 1, per_page: 100, page }, 3600);
+        brutes.push(...lot.data);
+        if (page >= lot.totalPages) break;
+      }
+      const parAdresse = new Map<string, WCCategory & { ids: number[]; wcSlugs: string[] }>();
+      for (const c of brutes.filter(c => c.count > 0).sort((a, b) => b.count - a.count)) {
+        const deja = parAdresse.get(c.slug);
+        if (deja) { deja.ids.push(c.id); deja.count += c.count; deja.wcSlugs.push(c.wcSlug || ''); }
+        else parAdresse.set(c.slug, { ...c, ids: [c.id], wcSlugs: [c.wcSlug || ''] });
+      }
+      return [...parAdresse.values()];
     },
-    bySlug: (slug: string) =>
-      wcFetch<WCCategory[]>('products/categories', { slug, per_page: 1 }, 3600)
-        .then(cats => cats[0] ?? null),
+
+    /** Les plus grandes categories ; les fourre-tout passent a la fin, "Non classe" est ecarte. */
+    top: async (limit = 10) => {
+      const cats = (await api.categories.all())
+        .filter(c => !PAS_AFFICHEES.includes(c.slug))
+        .sort((a, b) => b.count - a.count);
+      const rang = (c: WCCategory) => (CATEGORIES_EN_DERNIER.includes(c.name) ? 1 : 0);
+      return cats.sort((a, b) => rang(a) - rang(b)).slice(0, limit);
+    },
+
+    /** Categorie par adresse francaise, ou par ancienne adresse WooCommerce (ancienne = true). */
+    bySlug: async (slug: string): Promise<CategorieTrouvee | null> => {
+      const cherche = decoder(slug).toLowerCase();
+      const cats = await api.categories.all();
+      const fr = cats.find(c => c.slug === cherche);
+      if (fr) return { ...fr, ancienne: false };
+      // ancienne adresse : comparer aux adresses WooCommerce de chaque categorie fusionnee
+      const ancienne = cats.find(c => c.wcSlugs.some(w => w && decoder(w).toLowerCase() === cherche));
+      return ancienne ? { ...ancienne, ancienne: true } : null;
+    },
   },
 };

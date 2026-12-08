@@ -1,7 +1,7 @@
 import { api } from '@/lib/woocommerce';
 import ShopClient from '@/components/ShopClient';
 import { Suspense } from 'react';
-import { notFound } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 import JsonLd from '@/components/JsonLd';
 import { breadcrumbLd, SITE_URL } from '@/lib/seo';
 
@@ -22,7 +22,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const page = Math.max(1, parseInt((await searchParams).page || '1', 10));
   const category = await api.categories.bySlug(slug).catch(() => null);
-  if (!category) return {};
+  if (!category || category.ancienne) return {};
   return {
     title: `${category.name}${page > 1 ? ` — page ${page}` : ''} — shop.toprix.tn`,
     description: `Découvrez nos produits ${category.name} en Tunisie. Livraison partout dans le pays, paiement à la livraison.`,
@@ -47,9 +47,13 @@ export default async function CategoryPage({
   ]);
 
   if (!category) notFound();
+  // ancienne adresse WooCommerce (souvent en arabe) -> adresse francaise, renvoi definitif (308)
+  if (category.ancienne) {
+    permanentRedirect(`/categorie/${encodeURIComponent(category.slug)}${currentPage > 1 ? `?page=${currentPage}` : ''}`);
+  }
 
   const { data: products, total, totalPages } = await api.products
-    .byCategoryPaged(category.id, currentPage)
+    .byCategoryPaged(category.ids, currentPage)
     .catch(() => ({ data: [], total: 0, totalPages: 1 }));
 
   return (

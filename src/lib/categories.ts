@@ -1,6 +1,7 @@
 /**
  * Les categories viennent de Shipper, en arabe. On affiche leur nom en francais
- * sans rien changer dans WooCommerce : les adresses (slugs) restent les memes.
+ * sans rien changer dans WooCommerce. Depuis le 08/12/2026, le site utilise aussi
+ * une adresse francaise (slugFr) ; l'adresse WooCommerce reste dans `wcSlug`.
  * Une categorie absente de cette table s'affiche avec son nom d'origine.
  */
 
@@ -185,6 +186,22 @@ const CATEGORIES_FR: Record<string, [string, string]> = {
 
 /** Categories fourre-tout : affichees apres les autres. */
 export const CATEGORIES_EN_DERNIER = ['Autres catégories', 'Divers'];
+
+/**
+ * Adresse francaise d'une categorie, tiree de son nom francais :
+ * "Ustensiles de cuisine" -> "ustensiles-de-cuisine".
+ * Les categories qui ont le meme nom francais partagent la meme adresse (fusion a l'affichage).
+ * L'adresse WooCommerce (souvent en arabe) ne change pas : elle sert aux appels a l'API
+ * et l'ancienne adresse du site renvoie (308) vers l'adresse francaise.
+ */
+export function slugFr(name: string): string {
+  return categorieFr(name).name
+    .normalize('NFD').replace(/[̀-ͯ]/g, '')
+    .toLowerCase()
+    .replace(/[’']/g, '-')
+    .replace(/[^a-z0-9؀-ۿ]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
 
 export function categorieFr(name: string): { name: string; icon: string } {
   const origine = name.split('|')[0].trim();

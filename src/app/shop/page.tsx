@@ -38,7 +38,7 @@ export default async function ShopPage({
   // Fetch products (paginées — 24/page via X-WP-Total headers)
   const { data: products, total, totalPages } = await (
     params.s       ? api.products.searchPaged(params.s, currentPage)           :
-    catForFilter   ? api.products.byCategoryPaged(catForFilter.id, currentPage) :
+    catForFilter   ? api.products.byCategoryPaged(catForFilter.ids, currentPage) :
     params.on_sale ? api.products.onSalePaged(currentPage)                      :
                      api.products.latestPaged(currentPage)
   ).catch(() => ({ data: [], total: 0, totalPages: 1 }));
