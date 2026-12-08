@@ -12,6 +12,16 @@ const SITE_LD = [
     '@type': 'Organization',
     name: 'shop.toprix.tn',
     url: SITE_URL,
+    email: 'contact@toprix.tn',
+    areaServed: { '@type': 'Country', name: 'Tunisie' },
+    contactPoint: {
+      '@type': 'ContactPoint',
+      contactType: 'customer service',
+      email: 'contact@toprix.tn',
+      url: `${SITE_URL}/contact`,
+      areaServed: 'TN',
+      availableLanguage: ['French', 'Arabic'],
+    },
     sameAs: [
       'https://www.facebook.com/profile.php?id=61594466673346',
       'https://www.instagram.com/topshop.tn',

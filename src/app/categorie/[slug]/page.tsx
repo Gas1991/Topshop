@@ -3,7 +3,7 @@ import ShopClient from '@/components/ShopClient';
 import { Suspense } from 'react';
 import { notFound } from 'next/navigation';
 import JsonLd from '@/components/JsonLd';
-import { breadcrumbLd } from '@/lib/seo';
+import { breadcrumbLd, SITE_URL } from '@/lib/seo';
 
 export const revalidate = 3600;
 
@@ -59,6 +59,20 @@ export default async function CategoryPage({
         { name: 'Boutique', path: '/shop' },
         { name: category.name, path: `/categorie/${slug}` },
       ])} />
+      {products.length > 0 && (
+        <JsonLd data={{
+          '@context': 'https://schema.org',
+          '@type': 'ItemList',
+          name: category.name,
+          numberOfItems: total,
+          itemListElement: products.map((p, i) => ({
+            '@type': 'ListItem',
+            position: (currentPage - 1) * 24 + i + 1, // 24 produits par page (PER_PAGE, lib/woocommerce)
+            url: `${SITE_URL}/produit/${p.slug}`,
+            name: p.name,
+          })),
+        }} />
+      )}
       <ShopClient
         products={products}
         categories={categories}

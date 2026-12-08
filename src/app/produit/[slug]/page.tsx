@@ -1,10 +1,44 @@
 import { api, getProductImage, getBrand } from '@/lib/woocommerce';
-import { notFound } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 import ProductPageClient from '@/components/ProductPageClient';
 import JsonLd from '@/components/JsonLd';
 import { SITE_URL, stripHtml, breadcrumbLd } from '@/lib/seo';
+import { marqueDepuisTexte } from '@/lib/textes';
+import redirections from '@/data/redirections-produits.json';
 
 export const revalidate = 60;
+
+const RENVOIS: Record<string, string> = redirections.produits;
+
+/** Adresse d'un doublon retire -> adresse du produit garde (slug tel que WooCommerce l'ecrit, ou decode). */
+function renvoi(slug: string): string | undefined {
+  let decode = slug;
+  try { decode = decodeURIComponent(slug); } catch {}
+  return RENVOIS[slug] ?? RENVOIS[encodeURIComponent(decode).toLowerCase()] ?? RENVOIS[decode];
+}
+
+/** Livraison 10 TND partout en Tunisie, 1 a 5 jours (voir /livraison). */
+const LIVRAISON_LD = {
+  '@type': 'OfferShippingDetails',
+  shippingRate: { '@type': 'MonetaryAmount', value: '10.000', currency: 'TND' },
+  shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'TN' },
+  deliveryTime: {
+    '@type': 'ShippingDeliveryTime',
+    handlingTime: { '@type': 'QuantitativeValue', minValue: 0, maxValue: 1, unitCode: 'DAY' },
+    transitTime: { '@type': 'QuantitativeValue', minValue: 1, maxValue: 5, unitCode: 'DAY' },
+  },
+};
+
+/** Retour sous 7 jours (changement d'avis, frais a la charge du client) — voir /retours. */
+const RETOURS_LD = {
+  '@type': 'MerchantReturnPolicy',
+  applicableCountry: 'TN',
+  returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
+  merchantReturnDays: 7,
+  returnMethod: 'https://schema.org/ReturnByMail',
+  returnFees: 'https://schema.org/ReturnFeesCustomerResponsibility',
+  merchantReturnLink: `${SITE_URL}/retours`,
+};
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
@@ -29,7 +63,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default async function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const product = await api.products.bySlug(slug).catch(() => null);
-  if (!product) notFound();
+  if (!product) {
+    const cible = renvoi(slug);
+    if (cible) permanentRedirect(`/produit/${cible}`);
+    notFound();
+  }
 
   const category = product.categories[0];
   const similar = category
@@ -41,7 +79,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   const image = getProductImage(product);
   const price = parseFloat(product.price) || 0;
   const regular = parseFloat(product.regular_price) || price;
-  const brand = getBrand(product);
+  const brand = getBrand(product) || marqueDepuisTexte(stripHtml(product.description, 5000));
   const rating = parseFloat(product.average_rating) || 0;
 
   const canonical = `${SITE_URL}/produit/${product.slug}`;
@@ -64,6 +102,8 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
         ? 'https://schema.org/InStock'
         : 'https://schema.org/OutOfStock',
       seller: { '@type': 'Organization', name: 'shop.toprix.tn' },
+      shippingDetails: LIVRAISON_LD,
+      hasMerchantReturnPolicy: RETOURS_LD,
     },
     ...(rating > 0 && product.rating_count > 0 ? {
       aggregateRating: {

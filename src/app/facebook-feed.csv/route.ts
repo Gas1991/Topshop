@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { nettoyerDescription } from '@/lib/textes';
 
 /**
  * Flux produit CSV au format Meta Commerce Catalog (Facebook/Instagram Shop,
@@ -94,7 +95,7 @@ function toRow(p: WCProduct): string[] | null {
   const img = imageUrl(p);
   if (!img) return null;
 
-  const description = stripHtml(p.description || p.short_description || p.name);
+  const description = stripHtml(nettoyerDescription(p.description || p.short_description) || p.name);
 
   return [
     p.sku,

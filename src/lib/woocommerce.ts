@@ -5,6 +5,7 @@
 
 import { categorieFr, CATEGORIES_EN_DERNIER } from './categories';
 import { decodeEntities } from './seo';
+import { nettoyerDescription } from './textes';
 
 const WC_URL    = process.env.NEXT_PUBLIC_WC_URL    || 'https://shop.toprix.tn';
 const WC_KEY    = process.env.WC_CONSUMER_KEY        || '';
@@ -89,6 +90,8 @@ function franciser<T>(data: T): T {
       return {
         ...item,
         ...(typeof item.name === 'string' ? { name: decodeEntities(item.name) } : {}),
+        ...(typeof item.description === 'string' ? { description: nettoyerDescription(item.description) } : {}),
+        ...(typeof item.short_description === 'string' ? { short_description: nettoyerDescription(item.short_description) } : {}),
         categories: item.categories.map((c: { name: string }) => ({ ...c, name: categorieFr(decodeEntities(c.name)).name })),
       };
     }
