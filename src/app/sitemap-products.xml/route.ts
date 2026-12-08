@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { slugAffiche } from '@/lib/textes-produits';
+import { slugAffiche, referenceProduit } from '@/lib/textes-produits';
 
 const SITE      = process.env.NEXT_PUBLIC_SITE_URL   || 'https://shop.toprix.tn';
 const WC_URL    = process.env.NEXT_PUBLIC_WC_URL     || 'https://shop.toprix.tn';
@@ -40,7 +40,8 @@ async function fetchAllProducts(): Promise<WCProduct[]> {
 export async function GET() {
   const products = await fetchAllProducts().catch(() => []);
 
-  const urls = products.map(p => `
+  // les copies d'un meme produit renvoient vers leur reference : elles ne sont pas dans le plan
+  const urls = products.filter(p => !referenceProduit(p.id)).map(p => `
   <url>
     <loc>${SITE}/produit/${slugAffiche(p.id, p.slug)}</loc>
     <lastmod>${p.date_modified ? new Date(p.date_modified).toISOString() : new Date().toISOString()}</lastmod>

@@ -14,6 +14,9 @@ export interface TexteProduit {
   sansMarque?: boolean;
   /** Adresse WooCommerce d'origine (pour retrouver le produit depuis la nouvelle adresse). */
   wcSlug?: string;
+  /** Meme produit qu'un autre, vendu deux fois : adresse de la page de reference.
+   * La copie reste en vente ; Google est renvoye vers la reference et la copie sort du plan du site. */
+  reference?: string;
 }
 
 const TEXTES: Record<string, TexteProduit> = (donnees as { produits: Record<string, TexteProduit> }).produits;
@@ -35,6 +38,11 @@ for (const t of Object.values(TEXTES)) {
 
 export function texteProduit(id: number | string): TexteProduit | undefined {
   return TEXTES[String(id)];
+}
+
+/** Adresse de la page de reference si ce produit est la copie d'un autre, sinon undefined. */
+export function referenceProduit(id: number | string): string | undefined {
+  return TEXTES[String(id)]?.reference;
 }
 
 /** Adresse affichee d'un produit (nouvelle si elle existe). */

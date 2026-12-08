@@ -2,10 +2,10 @@ import { api, getProductImage, getBrand } from '@/lib/woocommerce';
 import { notFound, permanentRedirect } from 'next/navigation';
 import ProductPageClient from '@/components/ProductPageClient';
 import JsonLd from '@/components/JsonLd';
-import { SITE_URL, stripHtml, breadcrumbLd, titrePage } from '@/lib/seo';
+import { SITE_URL, stripHtml, breadcrumbLd, titrePage, descriptionCourte } from '@/lib/seo';
 import { marqueDepuisTexte } from '@/lib/textes';
 import redirections from '@/data/redirections-produits.json';
-import { slugNouveau } from '@/lib/textes-produits';
+import { slugNouveau, referenceProduit } from '@/lib/textes-produits';
 
 export const revalidate = 60;
 
@@ -53,11 +53,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const product = await api.products.bySlug(slug).catch(() => null);
   if (!product) return {};
   const image = getProductImage(product);
-  const canonical = `${SITE_URL}/produit/${product.slug}`;
+  // copie d'un autre produit : Google est renvoye vers la page de reference
+  const canonical = `${SITE_URL}/produit/${referenceProduit(product.id) ?? product.slug}`;
   return {
     title: titrePage(product.name),
-    description: stripHtml(product.short_description || product.description, 160)
-      || `Achetez ${product.name} en Tunisie. Paiement à la livraison.`,
+    // phrase entiere de 155 caracteres au plus (jamais de mot coupe), fabriquee depuis le texte du produit
+    description: descriptionCourte(product.name, product.short_description || product.description),
     alternates: { canonical },
     openGraph: {
       title: product.name,
