@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import crypto from 'crypto';
 import { sendPurchaseEvent } from '@/lib/metaConversions';
+import { emailStatut } from '@/lib/emails';
 
 /**
  * WooCommerce webhook — order.updated / order.created
@@ -47,19 +48,12 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ ok: true, skipped: true });
     }
 
-    const SITE = process.env.NEXT_PUBLIC_SITE_URL || 'https://shop.toprix.tn';
-    // Fire-and-forget — ne bloque pas la réponse au webhook
-    fetch(`${SITE}/api/send-email`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        type:     'order_status',
-        to:       email,
-        orderId:  orderId,
-        prenom:   firstName || 'Client',
-        wcStatus: status,
-      }),
-    }).catch(() => {});
+    // Email de suivi envoye directement par le serveur (non bloquant), seulement si la
+    // signature WooCommerce a ete verifiee : sans secret, personne ne peut declencher d'email.
+    if (secret && orderId != null) {
+      emailStatut(email, orderId, firstName || 'Client', status)
+        .catch(e => console.error('[webhook/wc-order] email:', e instanceof Error ? e.message : e));
+    }
 
     // Meta Conversions API — Achat. Uniquement sur "processing" (premier
     // statut qui signifie "commande confirmee" dans ce flux COD), pour ne

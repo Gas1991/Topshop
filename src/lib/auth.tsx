@@ -150,12 +150,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     saveAccounts([...accounts, account]);
     persistUser({ id: wcId, email: data.email, firstName: data.firstName, lastName: data.lastName, phone: data.phone });
 
-    // Email de bienvenue (non-bloquant)
-    fetch('/api/send-email', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ type: 'welcome', to: data.email, firstName: data.firstName, lastName: data.lastName }),
-    }).catch(() => {});
+    // L'email de bienvenue est envoye par le serveur (api/register) une fois le compte cree.
 
     return { ok: true };
   }
@@ -236,7 +231,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       await fetch('/api/send-email', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ type: 'password_reset', to: email, firstName: account.firstName, resetLink }),
+        body: JSON.stringify({ type: 'password_reset', to: email, resetLink }),
       });
     } catch {}
 

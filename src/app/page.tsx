@@ -12,6 +12,7 @@ const SITE_LD = [
     '@type': 'Organization',
     name: 'shop.toprix.tn',
     url: SITE_URL,
+    logo: `${SITE_URL}/logo.png`,
     email: 'contact@toprix.tn',
     areaServed: { '@type': 'Country', name: 'Tunisie' },
     contactPoint: {

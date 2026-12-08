@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { emailCommande, limite } from '@/lib/emails';
 
 const WC_URL    = process.env.NEXT_PUBLIC_WC_URL    || 'https://wc.toprix.tn';
 const WC_KEY    = process.env.WC_CONSUMER_KEY        || '';
@@ -34,6 +35,14 @@ export async function POST(req: NextRequest) {
     if (!res.ok) {
       console.error('[orders] WooCommerce error:', data.message, 'status:', res.status);
       return NextResponse.json({ error: data.message || 'WooCommerce error' }, { status: 400 });
+    }
+
+    // Email de confirmation envoye par le serveur, avec la commande enregistree par WooCommerce
+    // (non bloquant ; au plus 10 par heure et par adresse IP, 3 par destinataire).
+    const to = String(data.billing?.email ?? '').toLowerCase();
+    const ip = req.headers.get('cf-connecting-ip') || req.headers.get('x-forwarded-for')?.split(',')[0].trim() || 'inconnue';
+    if (to && limite(`cmd-ip:${ip}`, 10) && limite(`cmd-to:${to}`, 3)) {
+      emailCommande(data).catch(e => console.error('[orders] email:', e instanceof Error ? e.message : e));
     }
 
     return NextResponse.json({ id: data.id, number: data.number });

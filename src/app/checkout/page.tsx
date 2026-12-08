@@ -207,21 +207,7 @@ export default function CheckoutPage() {
     setConfirmed({ items: cartItems, total });
     clearCart();
 
-    /* ── Email de confirmation (si email fourni) ── */
-    if (email) {
-      fetch('/api/send-email', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          to: email,
-          orderId: newOrderId,
-          prenom, nom, tel,
-          governorat, delegation, localite, rue,
-          items: cartItems.map(i => ({ name: i.name, qty: i.qty, price: i.price, img: i.img })),
-          subtotal, delivery: deliveryPrice, discount: 0, total,
-        }),
-      }).catch(() => {}); // non-bloquant
-    }
+    /* L'email de confirmation est envoye par le serveur (api/orders) des que la commande est enregistree. */
 
     setLoading(false);
     setStep(4);
