@@ -7,7 +7,7 @@ import { marqueDepuisTexte } from '@/lib/textes';
 import redirections from '@/data/redirections-produits.json';
 import { slugNouveau, referenceProduit } from '@/lib/textes-produits';
 
-export const revalidate = 60;
+export const revalidate = 86400; // 1 jour, vide par le webhook wc-product
 
 const RENVOIS: Record<string, string> = redirections.produits;
 

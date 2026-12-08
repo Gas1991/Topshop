@@ -1,6 +1,8 @@
 import { slugAffiche } from '@/lib/textes-produits';
 import { NextRequest, NextResponse } from 'next/server';
 import crypto from 'crypto';
+import { revalidateTag } from 'next/cache';
+import { WC_TAG } from '@/lib/woocommerce';
 import { submitToIndexNow, productUrl } from '@/lib/indexnow';
 
 /**
@@ -12,7 +14,8 @@ import { submitToIndexNow, productUrl } from '@/lib/indexnow';
  *   URL    : https://shop.toprix.tn/api/webhook/wc-product
  *   Secret : même valeur que WEBHOOK_SECRET (celle déjà utilisée pour wc-order)
  *
- * À chaque événement, notifie IndexNow (Bing/Yandex) que l'URL produit
+ * À chaque événement, vide le cache WooCommerce de la boutique (pages refaites
+ * a la visite suivante) et notifie IndexNow (Bing/Yandex) que l'URL produit
  * correspondante sur shop.toprix.tn a changé, pour un crawl plus rapide
  * qu'en attendant le prochain passage du sitemap.
  */
@@ -35,6 +38,9 @@ export async function POST(req: NextRequest) {
 
     // WC envoie un corps vide pour le ping de test lors de la création du webhook
     if (!rawBody.trim()) return NextResponse.json({ ok: true, skipped: true });
+
+    // prix, stock ou fiche modifies : les pages de la boutique (cache 1 jour) seront refaites a la prochaine visite
+    revalidateTag(WC_TAG, 'max');
 
     let product: Record<string, unknown>;
     try { product = JSON.parse(rawBody); }

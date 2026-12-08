@@ -43,7 +43,7 @@ const SITE_LD = [
 ];
 
 export const dynamic = 'force-dynamic'; // render at request time, not build time
-export const revalidate = 60;           // cache 60s on Netlify
+export const revalidate = 86400;        // 1 jour, vide par le webhook wc-product
 
 export default async function Page() {
   const [latest, deals, categories] = await Promise.all([

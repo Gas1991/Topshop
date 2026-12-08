@@ -13,13 +13,19 @@ const WC_KEY    = process.env.WC_CONSUMER_KEY        || '';
 const WC_SECRET = process.env.WC_CONSUMER_SECRET     || '';
 const SITE_PUBLIC = process.env.NEXT_PUBLIC_SITE_URL || 'https://shop.toprix.tn';
 
-async function wcFetch<T>(endpoint: string, params: Record<string, string | number> = {}, revalidate = 60): Promise<T> {
+/** Cache des reponses WooCommerce : 1 jour (prix et stocks changent environ une fois par semaine).
+ * Un produit cree, modifie ou supprime vide ce cache tout de suite (webhook wc-product -> revalidateTag).
+ * Moins d'appels a WordPress = tableau de bord wc.toprix.tn plus rapide (meme petit serveur). */
+export const WC_CACHE = 86400;
+export const WC_TAG = 'wc';
+
+async function wcFetch<T>(endpoint: string, params: Record<string, string | number> = {}, revalidate = WC_CACHE): Promise<T> {
   const url = new URL(`${WC_URL}/wp-json/wc/v3/${endpoint}`);
   url.searchParams.set('consumer_key', WC_KEY);
   url.searchParams.set('consumer_secret', WC_SECRET);
   Object.entries(params).forEach(([k, v]) => url.searchParams.set(k, String(v)));
 
-  const res = await fetch(url.toString(), { next: { revalidate } });
+  const res = await fetch(url.toString(), { next: { revalidate, tags: [WC_TAG] } });
   if (!res.ok) throw new Error(`WC API error: ${res.status} ${endpoint}`);
   return franciser(await res.json());
 }
@@ -30,13 +36,13 @@ export interface PagedResult<T> {
   totalPages: number;
 }
 
-async function wcFetchPaged<T>(endpoint: string, params: Record<string, string | number> = {}, revalidate = 60): Promise<PagedResult<T>> {
+async function wcFetchPaged<T>(endpoint: string, params: Record<string, string | number> = {}, revalidate = WC_CACHE): Promise<PagedResult<T>> {
   const url = new URL(`${WC_URL}/wp-json/wc/v3/${endpoint}`);
   url.searchParams.set('consumer_key', WC_KEY);
   url.searchParams.set('consumer_secret', WC_SECRET);
   Object.entries(params).forEach(([k, v]) => url.searchParams.set(k, String(v)));
 
-  const res = await fetch(url.toString(), { next: { revalidate } });
+  const res = await fetch(url.toString(), { next: { revalidate, tags: [WC_TAG] } });
   if (!res.ok) throw new Error(`WC API error: ${res.status} ${endpoint}`);
 
   const total      = parseInt(res.headers.get('X-WP-Total')      || '0', 10);

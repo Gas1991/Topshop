@@ -6,7 +6,7 @@ import JsonLd from '@/components/JsonLd';
 import { breadcrumbLd, SITE_URL, titrePage } from '@/lib/seo';
 import { texteCategorie, IntroCategorie, SuiteCategorie, faqLd } from '@/components/TexteCategorie';
 
-export const revalidate = 3600;
+export const revalidate = 86400; // 1 jour, vide par le webhook wc-product
 
 export async function generateStaticParams() {
   const categories = await api.categories.top(50).catch(() => []);
